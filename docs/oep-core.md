@@ -271,9 +271,9 @@ The detail of rejected is the reason; other information goes in the payload. `�
 1. Header: corr 0 is malformed. Otherwise unknown_function → unknown_operation (an op the fn's ops does not set, §1.2) → session_required. After that, the optional policy decision below.
 2. Resend: an unfinished copy MAY be discarded following §4.4. If already processed, result_lost / the remembered answer from the table of §5.1.
 3. Session (§6.2): no_session / locked.
-4. Others: the probe checks format (malformed: length, counts that do not match the content, TLV encoding, contradictions between fields, values the definition excludes), support (unknown_function: the fn the payload points at does not exist;
-   unsupported: values the definition left unused, values this probe does not declare, unknown critical TLVs, pin combinations the declaration does not allow) and state (window_exceeded; unavailable: cannot be accepted with the current state or resources;
-   no_resource: the resource pointed at by number is unknown), all before changing anything, and refuses with any one of the reasons that apply.
+4. Others: the probe checks format, support and state, all before changing anything, and refuses with any one of the reasons that apply. Format is malformed: length, counts that do not match the content, TLV encoding, contradictions between fields, values
+   the definition excludes. Support is unknown_function (the fn the payload points at does not exist) and unsupported (values the definition left unused, values this probe does not declare, unknown critical TLVs, pin combinations the declaration does not allow). State
+   is window_exceeded, unavailable (cannot be accepted with the current state or resources) and no_resource (the resource pointed at by number is unknown).
 
 **Optional policy decision**: a probe MAY refuse requests by a policy based on the transport, the party authenticated on the transport, a physical presence check, a product mode and so on.
 In that case it sends rejected unavailable with the TLV cause 7. confirm / list / describe / clock / lock_state of fn 0 are not refused by this policy.
@@ -781,8 +781,8 @@ The OEP plan scheme is not uniformly required of third-party extensions.
    Anything that needs to change standard behaviour is not done here; the owner of that name extends the definition.
 8. **Procedures for specific chips are not put into generic interfaces.** Procedures specialized for a chip or family (how to write flash, reset timing and so on;
    things whose timing cannot be met unless the probe does them) are put in a separate interface for that purpose.
-   Which family it is for is not put in the name, but written at the head of the interface's document and, for names beginning with `oep.`, in the registry (the interface's `target`)
-   (because the name is a permanent identifier, and how widely it is used changes over time). **An interface used for any family does not contain processing for
+   Which family it is for is not put in the name. It is written at the head of the interface's document and, for names beginning with `oep.`, in the registry (the interface's
+   `target`). The name is a permanent identifier, and how widely it is used changes over time. **An interface used for any family does not contain processing for
    specific chips.** Specialized things lower portability (hosts that use them are tied to probes with that function, and supporting a new chip needs an update of the probe's
    firmware). What can be done with generic procedures (raw transfers and the host's knowledge) is built that way.
    **Decisions belong to the host as a rule.** However, for things where checking and correcting the connected party from the host would be too late (things involving timing and so on),

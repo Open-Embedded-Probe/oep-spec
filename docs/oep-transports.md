@@ -102,8 +102,8 @@ The other transports (USB vendor bulk, HID, TCP) carry only OEP.
   with the same corr as the sent confirm, whose payload has the shape of core §7.1 (beginning with `OEP!`). Devices and ports from which a correct answer came are treated as OEP
   probes.
 - **How ports are chosen**: the ports within a device known to be an OEP probe (the project's VID:PID, a named device, a device from which a correct confirm answer came)
-  are chosen by interface descriptors: among CDC (ACM), the interface that the describe transport declares is the OEP serial port (§4); **the bulk IN / OUT pair of an interface with bInterfaceClass 0xFF,
-  bInterfaceSubClass 0x4F ('O'), bInterfaceProtocol 0x45 ('E')** is vendor bulk; **HID with usage page 0xFF4F,
+  are chosen by interface descriptors. Among CDC (ACM), the OEP serial port is the interface that the describe transport declares (§4). **The bulk IN / OUT pair of an interface with bInterfaceClass 0xFF,
+  bInterfaceSubClass 0x4F ('O'), bInterfaceProtocol 0x45 ('E')** is vendor bulk. **HID with usage page 0xFF4F,
   usage 0x45** is HID (registry `usb`). A probe offers vendor bulk and HID in this form, at most one of each. A host
   does not decide that a device is an OEP probe only by this class / subclass / protocol and usage page / usage. Other class 0xFF interfaces
   (the debug function of built-in USB serial, WebUSB and so on) do not have this subclass / protocol and so are not grabbed. Other functions (DFU, Mass Storage and so on) are

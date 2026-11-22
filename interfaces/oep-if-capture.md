@@ -722,10 +722,10 @@ Condition types and arguments (times are ns, independent of the rate of any trac
   happens, all tracks cut segments with their own pretrigger and samples, and the group enters state 3. **force** (only when present) treats the event as having happened now
   in a waiting group (does nothing and succeeds if not waiting). In repeat / streaming, the event of the next segment is waited for from after holdoff_ns.
 - **trigger_index of each track**: the sample of that track nearest to the time of the event. The uncertainty of each segment is start_uncertainty_ns.
-- **Time of the event**: trigger_ns (the estimate on the probe clock) and trigger_uncertainty_ns (the sample period of the track seen by the term of the stage that decided the event;
-  for an AND across tracks, the sample period of the slowest track taking part; when exceeding the time with on_timeout 1 decided the event, the larger of the sample period of the track that judged that stage
-  and the granularity of the probe's time judging. A ±ns that comes from the judging delay, separate from start_uncertainty_ns of segments) are returned in the answer TLV 0x02 trigger of status
-  (fn(u16: the track that judged; 0 for an external input, timer or force), ns(u64), uncertainty_ns(u32)) and in the event triggered. Until it happens, the TLV is
+- **Time of the event**: trigger_ns (the estimate on the probe clock) and trigger_uncertainty_ns are returned in the answer TLV 0x02 trigger of status (fn(u16: the track that judged; 0 for an
+  external input, timer or force), ns(u64), uncertainty_ns(u32)) and in the event triggered. trigger_uncertainty_ns is the sample period of the track seen by the term of the stage that decided the event. For an AND across
+  tracks, it is the sample period of the slowest track taking part. When exceeding the time with on_timeout 1 decided the event, it is the larger of the sample period of the track that judged that stage and
+  the granularity of the probe's time judging. It is a ±ns that comes from the judging delay, separate from start_uncertainty_ns of segments. Until it happens, the TLV is
   not added. Example: for analog below at 1 Msps AND logic pattern, the uncertainty is around 1 µs.
 - **Event** kind 0x03 triggered: trigger_fn(u16), record(u32: the running number of events with rearm 1; 0xFFFFFFFF with rearm 0), trigger_ns(u64),
   trigger_uncertainty_ns(u32), generation(u32: the generation of the group), [TLV]. Each track also has its own triggered and trigger records (§3.9), in the samples of that

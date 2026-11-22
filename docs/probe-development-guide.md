@@ -224,9 +224,9 @@ Implementation notes common to probes that handle targets.
   after an exchange fails, rest the wire without driving it (debug §2). After closing the connection, unless it was a wire loss, hold that rest state (debug §2; OFF per port with the setting
   `channel.{}.hold`). Some targets lose their debug state within a few ms when driving stops (CH32L103 at about 5 ms).
 - **Settings that differ per target are decided by the host as a rule. For things involving timing and the like, an automatic decision in the probe can be added** (core §12 rule 8). The order to think in:
-  1. **Can the host make it in time**: things where a wrong setting breaks the target's state within a few ms (example: on CH32L103, resting the rvswd wire high resets the
-     debug module in about 1 ms and halt is lost; CH32X035, conversely, cannot be attached if rested low) cannot be handled by a procedure where the host checks the connected party and then corrects
-     the setting. A host doing initial setup from a web browser and the like cannot do operations without time margin. Such things are candidates for an automatic decision.
+  1. **Can the host make it in time**: where a wrong setting breaks the target's state within a few ms, a procedure where the host checks the connected party and
+     then corrects the setting does not work. Example: on CH32L103, resting the rvswd wire high resets the debug module in about 1 ms and halt is lost; CH32X035, conversely, cannot be attached
+     if rested low. A host doing initial setup from a web browser and the like cannot do operations without time margin. Such things are candidates for an automatic decision.
   2. **Does it avoid loading knowledge onto hosts**: a design where the host checks the connected party and then changes the settings requires per-chip knowledge (bad know-how) of every host.
   3. **Conditions when adding an automatic decision**: make what was chosen readable by the host (show it in answers or lists, so that it can be seen an automatic decision was made). Give priority to the host's
      explicit specification. Make it possible to turn it OFF in the probe's settings (per port or another unit where decisions can differ). Put the chip table used for the decision in the registry,
@@ -267,7 +267,7 @@ Implementation notes common to probes that handle targets.
 - **The wait after releasing reset** ([wire and debug](../interfaces/oep-if-debug.md) §2): while the DM does not answer after releasing ndmreset or the reset line,
   read DMSTATUS again and wait (at most max_op_ms). Failures during this are counted neither as wire retries nor as wire loss.
 - **Wire retries do not repeat writes** ([wire and debug](../interfaces/oep-if-debug.md) §2): if a wire failure is found in the check after writing a store to the target's memory or a host dmi procedure,
-  do not redo it but answer failed / partial, with done as the count completed before the failure (excluding DMI busy and SWD WAIT, where the target answered that it did not accept).
+  do not redo it. Answer failed / partial, with done as the count completed before the failure. DMI busy and SWD WAIT, where the target answered that it did not accept, are excluded.
   Writes by which the probe itself puts values into the DM and registers (program buffer, abstractauto, GPR, dcsr, DATA0 / DATA1 to restore) may be repeated.
   Retries and resynchronization on a connection do not send a wake that can reset the target.
 - **The console reading order** ([console](../interfaces/oep-if-console.md) §3): after answering a riscv-dm request on that connection, read DMSTATUS before reading DATA0 for the console

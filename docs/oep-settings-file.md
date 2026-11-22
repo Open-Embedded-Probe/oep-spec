@@ -67,8 +67,8 @@ The value of a member is an object, a mapping from a flat name per item to a val
 A flat name is the item name (core §13.1) with `{}` replaced by the export name of the key (core §13.3: a channel name, a decimal number, a transport name, a netif name).
 An item without a key keeps the item name.
 
-- A reader finds the item that matches a flat name by comparing with the names declared in the category: for an item without a key, the one with the same name; for an item with a key, one whose parts before and after `{}`
-  match the beginning and end of the flat name, with a non-empty part in between (the key name). A key name can contain `.` (others' netif names, core §7.7).
+- A reader finds the item that matches a flat name by comparing with the names declared in the category. For an item without a key, it is the one with the same name. For an item with a key, it is one whose parts before and after
+  `{}` match the beginning and end of the flat name, with a non-empty part in between (the key name). A key name can contain `.` (others' netif names, core §7.7).
 - A flat name that matches 2 or more items (`a.b.c` matching both `a.{}` and `a.b.{}` and so on) is not used and is shown to the user. An owner does not put such a pair of names
   in the same category.
 
