@@ -94,7 +94,7 @@ For probes with native USB:
   the user names it or chooses the port. Ports behind a USB-UART bridge and built-in USB serial whose descriptors the hardware decides cannot have the project's VID:PID.
 - **iProduct** is a name for people, and nothing recognizes probes by it (transports §3).
 - **The serial number is the unit_id** (transports §3). A host looks with it for a probe the user named by unit_id.
-- Ports within the device are as in transports §3: every CDC is a serial port. vendor bulk is the bulk pair of an interface with class 0xFF / subclass 0x4F / protocol 0x45
+- Ports within the device are as in transports §3: among CDC, the OEP serial port is the one the describe transport declares (a probe with vendor bulk or HID may also offer raw CDC). vendor bulk is the bulk pair of an interface with class 0xFF / subclass 0x4F / protocol 0x45
   (attach the Microsoft OS 2.0 compatible ID `WINUSB`). HID has usage page 0xFF4F / usage 0x45, and accepts output
   reports both on interrupt OUT and by SET_REPORT. At most 1 each of vendor bulk and HID.
 - A good set is **vendor bulk (OEP), HID (OEP), CDC (serial port)**:

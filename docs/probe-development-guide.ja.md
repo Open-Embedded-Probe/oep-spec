@@ -94,7 +94,7 @@ RTS を立てて開き（host ガイド §1）、それでもリセットする�
   持てない。
 - **iProduct** は人のための名前で、何もそれで probe を見分けない（transports §3）。
 - **serial number は unit_id**（transports §3）。利用者が unit_id で名指した probe は、host がこれで探す。
-- device の中の口は transports §3 のとおり: CDC はすべてシリアルの口。vendor bulk は class 0xFF / subclass 0x4F / protocol 0x45 の
+- device の中の口は transports §3 のとおり: CDC のうち describe の transport が宣言するものが OEP のシリアルの口（vendor bulk か HID を持つ probe は raw CDC を併設してよい）。vendor bulk は class 0xFF / subclass 0x4F / protocol 0x45 の
   interface の bulk の組（Microsoft OS 2.0 の compatible ID `WINUSB` を付ける）。HID は usage page 0xFF4F / usage 0x45 で、出力の
   report を interrupt OUT と SET_REPORT の両方で受ける。vendor bulk と HID はそれぞれ多くて 1 つ。
 - よい組は **vendor bulk（OEP）、HID（OEP）、CDC（シリアルの口）**:
