@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
 
-This directory holds JSON vectors that host / probe implementations take in in common, and `test_vectors.py`, which checks their self-consistency.
+This directory holds the JSON vectors that host and probe implementations share, and `test_vectors.py`, which checks their self-consistency.
 
 | File | Covers |
 |---|---|
