@@ -18,8 +18,8 @@ USB の VID:PID で見分けるのは、「OEP の probe か」だけである�
 - iProduct は人のための名前であり、host は probe の判定や機能の選択に使わない。
 - 利用者が unit_id で名指した probe（アドレス `oep://<unit_id>`、[host 開発ガイド](host-development-guide.ja.md) §5.3）は、serial number が同じ device を開き、confirm と describe の unit_id で
   確かめる（transports §3）。
-- device の中の口は、OEP と分かった device の中で interface の記述子で選ぶ（CDC はすべてシリアルの口、class 0xFF / subclass 0x4F /
-  protocol 0x45 の bulk の組、usage page 0xFF4F / usage 0x45 の HID。registry の `usb`）。interface の文字列は表示のためだけ。
+- device の中の口は、OEP と分かった device の中で interface の記述子で選ぶ（CDC のうち describe の transport が宣言するものが OEP のシリアルの口、class
+  0xFF / subclass 0x4F / protocol 0x45 の bulk の組、usage page 0xFF4F / usage 0x45 の HID。registry の `usb`）。interface の文字列は表示のためだけ。
 - host が probe を覚えるとき（IDE、sketch.yaml、bench の設定）は、VID:PID や口の名前ではなく unit_id（= USB の serial number）で
   覚える。
 - probe が VID:PID と serial number を選べない口（USB-UART の bridge、ハードウェアが記述子を決める内蔵の USB シリアル）は、

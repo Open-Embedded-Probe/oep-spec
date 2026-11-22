@@ -1,6 +1,6 @@
 # Open Embedded Probe Specification
 
-[English summary](README.md)
+[English](README.md)
 
 Open Embedded Probe（OEP）は、組み込み開発用の probe（デバッガ、ロジックアナライザ、治具）が機能を共通の意味で公開し、異なる probe と host を組み合わせて使うためのプロトコルである。target 固有の知識は host が持つ。
 

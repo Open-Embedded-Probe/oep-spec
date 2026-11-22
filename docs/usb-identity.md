@@ -20,8 +20,8 @@ of functions.
 - iProduct is a name for people; a host does not use it to decide whether something is a probe or to choose functions.
 - A probe the user named by unit_id (address `oep://<unit_id>`, [host development guide](host-development-guide.md) §5.3) is checked by opening the device with the same serial number and comparing the unit_id of confirm and describe
   (transports §3).
-- The ports within a device are chosen by interface descriptors within a device known to be OEP (every CDC is a serial port; the bulk pair of class 0xFF / subclass 0x4F /
-  protocol 0x45; HID with usage page 0xFF4F / usage 0x45; registry `usb`). Interface strings are for display only.
+- The ports within a device are chosen by interface descriptors within a device known to be OEP (among CDC, the OEP serial port is the one the describe transport declares; the bulk pair of class
+  0xFF / subclass 0x4F / protocol 0x45; HID with usage page 0xFF4F / usage 0x45; registry `usb`). Interface strings are for display only.
 - When a host remembers a probe (IDE, sketch.yaml, bench settings), it remembers it by unit_id (= USB serial number), not by VID:PID or port name.
 - Ports for which the probe cannot choose the VID:PID and serial number (a USB-UART bridge, a built-in USB serial whose descriptors the hardware decides)
   do not enumerate with the project's VID:PID. The user chooses the port, and after confirm, the fn 0 describe returns the probe's unit_id.
