@@ -95,7 +95,7 @@ When a probe listening on TCP advertises itself, it advertises the DNS-SD servic
   Record the boot_id per unit_id, and when it changes, rebuild the fn mapping from list.
 - **Discovery procedure**: enumerate USB devices, and open those with the project's VID:PID (§4) and those whose serial number is the same as a named
   unit_id (transports §3). The serial number is the unit_id. Ports within a device are chosen by interface
-  descriptors (vendor bulk: class 0xFF / subclass 0x4F / protocol 0x45, HID: usage page 0xFF4F / usage 0x45, every CDC is a serial port).
+  descriptors (vendor bulk: class 0xFF / subclass 0x4F / protocol 0x45, HID: usage page 0xFF4F / usage 0x45, and among CDC the OEP serial port is the one the describe transport declares).
   Once opened, first send only confirm (close if there is no answer), get the boot_id and limits, and check that the describe unit_id is the same as the serial.
   Monitoring without the lock learns of restarts from the boot_id of confirm or clock.
 - **Check the limits before using them.** In the confirm answer, max_frame is 64 or more, window is max_frame or more, max_inflight is 1 or more (core §7.1).

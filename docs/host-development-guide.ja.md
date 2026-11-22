@@ -94,7 +94,7 @@ TCP で待ち受ける probe が自分を広告するときは、DNS-SD の serv
   unit_id ごとに boot_id を記録し、変わったら fn の対応を list から作り直す。
 - **発見の手順**: USB の device を列挙し、プロジェクトの VID:PID を持つもの（§4）と、名指した unit_id と serial
   number が同じものを開く（transports §3）。serial number が unit_id。device の中の口は interface の
-  記述子で選ぶ（vendor bulk: class 0xFF / subclass 0x4F / protocol 0x45、HID: usage page 0xFF4F / usage 0x45、CDC はすべてシリアルの口）。
+  記述子で選ぶ（vendor bulk: class 0xFF / subclass 0x4F / protocol 0x45、HID: usage page 0xFF4F / usage 0x45、CDC は describe の transport が宣言するものが OEP のシリアルの口）。
   開いたら最初に confirm だけを送り（応答が無ければ閉じる）、boot_id と上限を取り、describe の unit_id が serial と同じことを確かめる。
   ロック無しの監視は confirm か clock の boot_id で再起動を知る。
 - **上限は使う前に確かめる。** confirm の応答では、max_frame は 64 以上、window は max_frame 以上、max_inflight は 1 以上（core §7.1）。
