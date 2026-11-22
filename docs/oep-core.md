@@ -558,11 +558,11 @@ revision (§2.8). Changing a form raises the revision.
 | 0x45 | netif | text. The name of a network port (the name list of §7.7). One per port. The meaning is defined by [transports](oep-transports.md) |
 | 0x49 | transport | index(u8), kind(u8), interface(u8): for USB CDC (kind 2) the bInterfaceNumber of the CDC communication interface (the first interface of that function). For built-in USB serial (kind 3) that same number as the hardware shows it, or 0xFF if the probe cannot know it. For vendor bulk and HID the number of that interface. For UART bridge (kind 1) and TCP 0xFF. One per transport of the probe. **Mandatory** |
 | 0x4C | chip | text. The part number and revision of the probe's MCU (optional) |
-| 0x4D | max_op_ms | u32. The longest processing time from the probe starting the validation of one request itself, through internal retries, execution and cleanup, to building the answer. The time waiting for earlier requests on the same or another transport and the transfer time of the transport are not included. **Mandatory**. 1 to 600000 (`max_op_ms_max`, 10 minutes). A request whose explicit wait argument exceeds it is rejected unsupported (which ops is defined by the interface's document). The lease is not counted only while a new request of the owner is being processed (§6.1). The probe decides the value. The host waits as in §4.4 |
+| 0x4D | max_op_ms | u32. The longest processing time from the probe starting the validation of one request itself, through internal retries, execution and cleanup, to building the answer. The time waiting for earlier requests on the same or another transport and the transfer time of the transport are not included. **Mandatory**. 1 to 600000 (`max_op_ms_max`, 10 minutes). A request whose explicit wait argument exceeds it is rejected unsupported (which ops is defined by the interface's document). The lease is paused only while a new request of the owner is being processed (§6.1). The probe decides the value. The host waits as in §4.4 |
 
 - Transport kinds: 1 UART bridge, 2 USB CDC, 3 built-in USB serial (a USB serial port the MCU's hardware has, for which the probe cannot choose the USB descriptors including the serial number), 4 vendor bulk, 5 HID, 6 TCP (registry `transport_kind`).
   1 to 3 are serial ports ([transports](oep-transports.md) §4). index is the number pointing at a transport within the probe (from 0); when a setting points at a serial port, the wire also uses this number.
-  The number does not change only while the boot_id stays the same. Exports point at it by the transport's name (§13.3) (saving is §13.7).
+  The number stays the same only for as long as the boot_id stays the same. Exports point at it by the transport's name (§13.3) (saving is §13.7).
 - **Channel names**: the name the chip's datasheet uses for the pin (`GPIO14` of ESP32, `PA5` of CH32 and so on). 1 to 16 bytes of `A-Z a-z 0-9 _ -`,
   unique within the probe. The number is only for while the boot_id stays the same; exports point by name (§13.3; saving is §13.7). The name a pin is called by (`NRST` and so on) is not the name but
   the setting `channel.{}.label` (§13.8).
@@ -935,7 +935,7 @@ value:  fn(u16), number(u8), key(u16), len(u16), data (len bytes)
   MAY show which value. A change that cannot be held is refused with unavailable (cause 2 or 3).
 - **generation** is not a digest of the content but the number of changes within the same boot. It is 1 at boot (1 even after reading a save). It advances by 1 for each set and unset that actually changes the content.
   0 is not used. A change at 0xFFFFFFFF is refused with unavailable (cause 2), and it does not go back until restart. A set or unset that does not change the content succeeds. Then the probe
-  SHOULD not change the generation and not reconfigure pins. The host compares only for equality, so a generation that advanced needlessly only causes a reread.
+  SHOULD NOT change the generation or reconfigure pins. The host compares only for equality, so a generation that advanced needlessly only causes a reread.
 - **secret**: the value of an item with the secret flag is write-only. get does not return its data (len 0). Whether there is a value is known from the value appearing in get.
   len 0 in set keeps that value as it is (malformed if there is no value). So sending the values of get back to set as they are changes nothing. The value of a secret item
   cannot be 0 bytes (to remove it, unset). A probe does not put a secret value in any answer, event or log, and does not let it be read with any permission. A host also does not display secret values and
@@ -960,7 +960,7 @@ A probe with saving sets save and state in its ops. The probe chooses the intern
 - **No applying to another value**: a saved value is not applied to an item, key or channel other than the one it was saved for.
 - **Held by name** (SHOULD): a save holds values by category (the core, or an interface's name and instance), item name, key name (§13.3) and value (references by name),
   in a form readable across firmware versions. Other saves become a save that cannot be read when the firmware changes (storage_state 2), or unusable values (reason 2).
-- **save** is an explicit operation and writes all current values. If the same content is already saved, it SHOULD not rewrite it (to reduce the number of rewrites of the medium). Whether it is already saved is
+- **save** is an explicit operation and writes all current values. If the same content is already saved, it SHOULD NOT rewrite it (to reduce the number of rewrites of the medium). Whether it is already saved is
   not decided by the generation alone. Whether save succeeds or fails, it does not change the current settings, generation or pins. All processing of saving finishes within max_op_ms (§7.5).
   A save that does not fit in the amount of storage is refused with unavailable (cause 3) before changing anything.
 - **Power loss**: something written only partway is not treated as a complete save. A save broken by power loss is not used at all (the pins come up in the idle state of §8).
