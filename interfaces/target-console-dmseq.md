@@ -5,21 +5,23 @@
 Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [Versions and stability](../docs/versioning.md). This document specifies the framing of the mechanism `dmseq` of `oep.target.console` ([Console](oep-if-console.md) §3).
 
 dmseq gives both directions a 1 bit sequence number and a CRC-8, and distinguishes a frame read again during synchronization from a new frame.
-The target-side rules of this document (including the 20 ms/1 s waits) are requirements on target firmware that adopts dmseq.
+The target only looks at the mailbox and never stops to wait for an answer. It decides whether a host is there from the time since the last answer,
+discards what is written while no host is there, and tells of it with D in the next data frame.
+The target-side rules of this document are requirements on target firmware that adopts dmseq.
 They do not require target firmware or constant polling of all OEP probes/hosts. The limits on target restart and loss of the synchronization state are as below.
 
 ## Carrier and ownership
 
 DATA0 and DATA1 of the debug module are used ([Console](oep-if-console.md) §3).
 
-- The target writes a new frame when bit7 is 0, and while waiting for the answer only writes the same frame again.
+- The target writes a new frame when bit7 is 0, and until the answer comes only writes the same frame again.
   If bit7 is 1 but the word differs from its own, the target writes its frame again immediately, to avoid waiting on each other over an invalid word (target rule 0).
 - begin() is the initialization of synchronization, and MAY set DATA0 to 0 regardless of the alternation above. It then puts out frames with SYN.
 - The host answers only valid target frames with bit7 = 1. It reads DATA1 before writing DATA0, so that the peer does not get to overwrite a new DATA1 first.
 
 ## Target frame (target → host)
 
-    DATA0 byte0  status   bit7 T=1  bit6 TO  bit5 S  bit4 A  bit3 SYN  bits2..0 N
+    DATA0 byte0  status   bit7 T=1  bit6 D  bit5 S  bit4 A  bit3 SYN  bits2..0 N
     DATA0 byte1..3        payload 0..2
     DATA1 byte0..3        payload 3..6
     CRC-8 right after the payload (byte 1+N). N = 0..6.
@@ -29,13 +31,16 @@ DATA0 and DATA1 of the debug module are used ([Console](oep-if-console.md) §3).
 - **S**: the sequence number of this frame. It flips when acked.
 - **A**: the number (H) of the host payload the target last received.
 - **SYN**: 1 in all frames from begin() until the first valid answer is received.
-- **TO**: a frame for which the target stopped waiting for an answer (see "Timeout"). It applies to that frame only;
-  in the next frame the target puts out it returns to 0.
-- **N = 0** is an empty frame (it prompts the host to answer). An empty frame also has a number and receives an answer.
+- **D**: the target discarded bytes to send after the previous data frame got through (see "Whether a host is there"). It is 1 in the first
+  data frame (N > 0) put out after the discard, and back to 0 once that frame got through. It is 0 in an empty frame. A frame put out again keeps
+  the value it was put out with.
+- **N = 0** is an empty frame (placed when there is nothing to send; it prompts the host to answer and is a chance to receive input). An empty
+  frame also has a number and receives an answer.
 - **Byte order**: byte k (k = 0 to 3) of DATA0 is bits 8k to 8k+7 of the register (byte0 is the lowest byte). Byte k of DATA1 is bits 8k to 8k+7 of DATA1
   and carries payload byte 3+k. Example: an empty SYN frame with S = 0, A = 1 has byte0 0x98 and CRC 0x32, so DATA0 = 0x00003298.
   A host answer with K = 0, H = 0, M = 0 is DATA0 = 0x0000F300.
-- **At begin()** the target sets SYN and MAY write 0 to DATA0. S and A MAY start from any value. The host resynchronizes on SYN (host rule 3).
+- **At begin()** the target MAY write 0 to DATA0, and then puts out an empty frame with SYN set. S and A MAY start from any value.
+  The host resynchronizes on SYN (host rule 3).
 
 ## Host answer (host → target)
 
@@ -82,45 +87,56 @@ The answer is written after that (once answered, the target MAY put out the next
    If `pending` is empty, put in the next up to 2 bytes to send (on an OEP probe, from the head of the send queue, [Console](oep-if-console.md) §2). Answer with K = S, H = `h`, M = len(`pending`) and the CRC.
 
 The conditions under which an OEP probe notifies these observations as marks of the stream are defined in [Console §2](oep-if-console.md#2-stream-rules).
-A frame with TO is also judged as duplicate/accepted like a normal frame, and TO is not a reason for resynchronization.
+A frame with D is also judged as duplicate/accepted like a normal frame, and D is not a reason for resynchronization. If D is 1 in an accepted
+frame, the output is broken before its payload (the host treats it as a line break).
 
-## Target rules (on reading DATA0 while putting out a frame)
+**Host requirements.** While the stream (the console's session) is open, the host keeps the interval of answering valid frames well below the
+time by which the target decides whether a host is there (100 ms). When it closes the stream, it stops answering at once (once the answers
+stop, the target decides in 100 ms that no host is there and discards writes without waiting). What the target discarded while answers broke
+off, such as during a long debug operation, shows as D.
 
-0. **If bit 7 is 1 and the word differs from the one it put out** (such as `0xffffffff` left by attach), **put out the same frame again immediately**
-   without waiting for an answer. The same before and after the timeout. A word with bit 7 = 1 is the host's turn, so if it is left alone, an unsynchronized host
-   does not answer it as an invalid word, the target reads it as "still my frame" and waits,
-   and both stop.
+## Target rules
+
+**No waiting.** The target only looks at the mailbox and never stops to wait for an answer. It reads DATA0 on every call that writes or reads,
+and on a round at an interval it chooses (an interrupt, for example); each time it reads once and decides.
+
+**A frame always placed.** The target always has a frame placed: a data frame when there is something to send, else an empty frame.
+
+On reading DATA0:
+
+0. **If bit 7 is 1 and the word differs from the one it placed** (such as `0xffffffff` left by attach), place the same frame again. A word with
+   bit 7 = 1 is the host's turn, so if it is left alone, an unsynchronized host does not answer it as an invalid word, the target reads it as
+   "still my frame", and both stop. How often it places it again is the target's choice.
 
 On reading bit 7 = 0:
 
-**A 0 word is not an answer.** While DATA0 reads as 0, the target keeps waiting for an answer (the waiting time keeps advancing), and puts out the frame again once every short wait.
-0 is not handled by rule 1. For other words with bit 7 = 0:
+**A 0 word is not an answer.** When DATA0 reads as 0 (what attach leaves, while the debug module is disabled, and so on), place the same frame
+again. 0 is not handled by rule 1. For other words with bit 7 = 0:
 
-1. If invalid (M > 2 or a CRC mismatch; look at M before finding the position of the CRC), or K != S, put out the same frame again
+1. If invalid (M > 2 or a CRC mismatch; look at M before finding the position of the CRC), or K != S, place the same frame again
    (the host treats it as a duplicate).
    bit3 and bit6 are ignored on the receiving side. However, the CRC is computed over the whole received byte0, including those bits.
 2. Otherwise it is an ack: flip S; SYN is 0 from then on. If M > 0, H differs from the last H received, and there is room,
    take the payload and set the last H received := H. If there is no room, do not take it (the host sends it again).
-3. If there is something to send, put out the next frame. If there is nothing to send, the target MAY put out an empty frame (input rides only on answers, so a target that puts out no empty frames
-   can receive input only when it writes).
+3. Place the next frame: a data frame if there is something to send, else an empty frame.
 
-## Timeout
+## Whether a host is there
 
-**Waiting time.** The target waits for an answer only for a finite time. While the host has not answered even once since begin() (or since the last timeout), it is a **short wait**;
-after it has answered once, a **long wait**. A short wait lasts **at least 20 ms** of real time, and a long wait **at least 1 s**.
-The target measures it in a way that finishes even while interrupts are disabled. "Once every short wait" (while keeping the frame out, and while DATA0 reads as 0) also
-uses the same way of measuring.
+The target decides whether a host is there from the time since it last received a valid answer (the ack of rule 2).
 
-**Poll interval.** As long as the interval of answering valid frames is shorter than the target's long wait, no output is lost through timeouts.
-No lossless operation is guaranteed for a poll exactly at the 1 s boundary, a CRC mismatch, or not polling during a long debug operation. A host that attached later
-receives the frame that timed out and what was written after it answered. Writes in between are discarded.
+- **There**: less than 100 ms since the last valid answer.
+- **Not there**: no valid answer received yet since begin(), or 100 ms or more since the last valid answer.
 
-**What happens on a timeout.** The target puts out the frame it had out again **with TO set** (S and payload are the same, the CRC is computed
-again), and **keeps it out**. Later writes are discarded without waiting until a valid answer comes. When a host that attached later
-answers that frame, it gets through as usual, and the target goes back to normal.
+The target measures this time in a way that advances even while interrupts are disabled.
 
-**Keeping it out** means **putting out that frame again once every short wait** while waiting. When DATA0 stops being its own word while waiting for an answer
-(another word with bit 7 = 1), the target puts it out again immediately without waiting for the timeout
-(target rule 0). The host need not write anything for this.
+- What is written **while no host is there** is discarded without waiting. After a discard, the next data frame put out has D set.
+- What is written **while a host is there** goes into the send buffer. When the buffer is full, the target MAY wait until the host answers and
+  makes room (it goes at the host's pace, like a UART's sending). If the host goes away while it waits, it stops waiting and discards the rest
+  (D set).
+
+As it never stops to wait for an answer, all a target pays while no host is there is one read of DATA0 per write.
+
+**A host that comes later.** A host that attached later receives from the frame placed when it answers it. Writes from before, while no host
+was there, were discarded, which shows as D in the first data frame after them.
 
 - The write-back after abstract commands that use DATA0 / DATA1 is in [Wires and debug](oep-if-debug.md) §4.

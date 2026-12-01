@@ -45,7 +45,7 @@ writeを提供するfnは`dmdata`か`dmseq`を少なくとも1つ提供する。
 - close、connection の解放、セッションの終了で stream とそのバッファ・送信列を解放する。
   失う前に必要な出力を host が read で読み、ログへ保存する。
 - streamが生きている間、probeは処理の合間にtargetの出力を吸い出してバッファへ貯める。pollの頻度は実装が決める。
-  §3の停止条件や長いtarget操作の間はpollできず、dmseqのtargetの有限待ち時間を超えると出力を失いうる。
+  §3の停止条件や長いtarget操作の間はpollできず、dmseqのtargetがhostの有無を決める時間（100 ms）を超えると、targetが出力を捨てうる（Dで分かる）。
 - targetの自己リセット時のdmseqの同期の扱いは[線とデバッグ](oep-if-debug.ja.md) §4.6に従う。
 - marksを提供するfnだけが、共通部品の形で以下のマークを記録する。marksを提供しなくてもdmseqの同期と重複排除は行う。
 
@@ -53,15 +53,15 @@ writeを提供するfnは`dmdata`か`dmseq`を少なくとも1つ提供する。
   |---:|---|---|
   | 0x40 | reset | 1 ndmreset（reset の op のリセット。debug §4.3）。契機は debug §4.3、§4.6 |
   | 0x41 | restart | 1 havereset、2 再同期 |
-  | 0x01 | lost | 共通のdetailに加え、0x40 targetのTO |
+  | 0x01 | lost | 共通のdetailに加え、0x40 targetが捨てた（dmseqのD） |
 
   dmseqでは次の契機で付ける。
   - 未同期からの初回同期ではrestartマークを付けない。
   - 同期済みで、重複でない新しいSYNフレームによって再同期する場合はrestart（kind 0x41、detail 2）。
-  - 有効なtargetフレームでTOが1ならlost（kind 0x01、detail 0x40）。payloadが重複でも適用する。
+  - 有効なtargetフレームでDが1ならlost（kind 0x01、detail 0x40）を、そのpayloadの前に付ける。payloadが重複でも適用する。
   - targetフレームのCRCが不一致ならlost（kind 0x01、detail 2: framing）。N > 6ではCRCの位置を求めない。
   - 同じフレームを繰り返し観測した際の mark はまとめてよい。poll ごとの mark 数は要求しない。
-  - 無効なフレームの SYN/TO から restart/resync や lost/TO を付けてはならない。
+  - 無効なフレームの SYN/D から restart/resync や lost/D を付けてはならない。
     CRC 不一致による lost/framing は、この禁止とは別に付ける。
   フレームの有効性・重複・再同期は [dmseq の host の規則](target-console-dmseq.ja.md#host-の規則bit-7-が-1-の-word-を読んだとき)で判定する。
 

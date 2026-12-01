@@ -3,7 +3,7 @@
 
 from types import SimpleNamespace as _NS
 
-REGISTRY_HASH = "63fde8f5b5602dac"
+REGISTRY_HASH = "ef667d69698a785e"
 SCHEMA = 1
 PROTOCOL_REVISION = 1
 CONFIRM_REQUEST_MAGIC = 'OEP?'
@@ -67,7 +67,7 @@ TARGET_ARM_ADI = _NS(name="oep.target.arm-adi", revision=1, target="ARM targets 
     line_names={}, names={}, settings={})
 INTERFACES["oep.target.arm-adi"] = TARGET_ARM_ADI
 TARGET_CONSOLE = _NS(name="oep.target.console", revision=1, target=None, op={"open": 0x10, "read": 0x11, "marks": 0x12, "clear": 0x13, "mark": 0x14, "write": 0x15, "close": 0x16, "streams": 0x17}, lock_free={0x11, 0x12, 0x17},
-    tlv={"describe": {"mechanism": 0x40}}, event={}, enum={"mark_kind": {"reset": 0x40, "restart": 0x41}, "mark_detail_reset": {"ndmreset": 0x01}, "mark_detail_restart": {"havereset": 0x01, "resync": 0x02}, "mark_detail_lost": {"target_timeout": 0x40}}, own={},
+    tlv={"describe": {"mechanism": 0x40}}, event={}, enum={"mark_kind": {"reset": 0x40, "restart": 0x41}, "mark_detail_reset": {"ndmreset": 0x01}, "mark_detail_restart": {"havereset": 0x01, "resync": 0x02}, "mark_detail_lost": {"target_discard": 0x40}}, own={},
     line_names={}, names={'mechanism': {'sdi': 'target to host, DATA0 mailbox (§3.1)', 'dmdata': 'both ways, DATA0 mailbox (§3.2)', 'dmseq': 'both ways, sequence bit and CRC-8 (target-console-dmseq)'}}, settings={'passthrough.{}.wire': 'fn, transport (serial port); oep.wire.rvswd or oep.wire.swio (oep-if-console §2.1)', 'passthrough.{}.swdio': 'channel, transport', 'passthrough.{}.swclk': 'channel, transport; rvswd only', 'passthrough.{}.max-speed': "u32, transport; the probe's choice when absent", 'passthrough.{}.mechanism': 'text 1-48, transport; a name of the mechanism list'})
 INTERFACES["oep.target.console"] = TARGET_CONSOLE
 FIXTURE_GPIO = _NS(name="oep.fixture.gpio", revision=1, target=None, op={"set": 0x10, "read": 0x11}, lock_free={0x11},

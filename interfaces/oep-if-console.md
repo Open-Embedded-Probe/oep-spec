@@ -47,7 +47,7 @@ An fn that provides write provides at least one of `dmdata` or `dmseq`. A write 
 - close, the release of the connection, and the end of the session release the stream with its buffer and send queue.
   The host reads the output it needs with read and saves it to a log before losing it.
 - While a stream is live, the probe drains the target's output between its processing and stores it in the buffer. The implementation decides the polling frequency.
-  During the stop conditions of §3 and long target operations it cannot poll, and output can be lost when the finite waiting time of a dmseq target is exceeded.
+  During the stop conditions of §3 and long target operations it cannot poll, and when that exceeds the time by which a dmseq target decides whether a host is there (100 ms), the target can discard output (it shows as D).
 - The handling of dmseq synchronization on a self-reset of the target follows [Wires and debug](oep-if-debug.md) §4.6.
 - Only an fn that provides marks records the following marks in the form of the common parts. Even without marks, synchronization and duplicate removal of dmseq are done.
 
@@ -55,15 +55,15 @@ An fn that provides write provides at least one of `dmdata` or `dmseq`. A write 
   |---:|---|---|
   | 0x40 | reset | 1 ndmreset (the reset of the reset op; debug §4.3). Triggers in debug §4.3, §4.6 |
   | 0x41 | restart | 1 havereset, 2 resynchronization |
-  | 0x01 | lost | in addition to the common details, 0x40 TO of the target |
+  | 0x01 | lost | in addition to the common details, 0x40 the target discarded (dmseq D) |
 
   With dmseq they are put on the following triggers.
   - The first synchronization from the unsynchronized state puts no restart mark.
   - Resynchronization by a new, non-duplicate SYN frame while synchronized is restart (kind 0x41, detail 2).
-  - A valid target frame with TO = 1 is lost (kind 0x01, detail 0x40). This applies even if the payload is a duplicate.
+  - A valid target frame with D = 1 is lost (kind 0x01, detail 0x40), put before its payload. This applies even if the payload is a duplicate.
   - A CRC mismatch of a target frame is lost (kind 0x01, detail 2: framing). With N > 6 the position of the CRC is not computed.
   - Marks for repeated observation of the same frame MAY be merged. No number of marks per poll is required.
-  - restart/resync or lost/TO MUST NOT be put from SYN/TO of an invalid frame.
+  - restart/resync or lost/D MUST NOT be put from SYN/D of an invalid frame.
     lost/framing for a CRC mismatch is put separately from this prohibition.
   Validity, duplicates and resynchronization of frames are judged by the [host rules of dmseq](target-console-dmseq.md#host-rules-on-reading-a-word-with-bit-7-set-to-1).
 

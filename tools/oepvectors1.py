@@ -132,7 +132,7 @@ def hx(b: bytes) -> str:
 
 def checks() -> dict:
     digits = b"123456789"
-    syn = 0x98            # T = 1, TO = 0, S = 0, A = 1, SYN = 1, N = 0 (dmseq "Byte order" example)
+    syn = 0x98            # T = 1, D = 0, S = 0, A = 1, SYN = 1, N = 0 (dmseq "Byte order" example)
     host = 0x00           # K = 0, H = 0, M = 0
     return {
         "about": "Check values of the two CRCs of OEP v1.",

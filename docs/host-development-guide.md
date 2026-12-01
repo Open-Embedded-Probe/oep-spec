@@ -506,10 +506,9 @@ After restart, check the boot_id, and configure again from a new session and pla
   If accepted is less than count, wait a little and send the rest (the queue frees up only by what the target
   received: in dmseq, 2 bytes per answer to one frame of the target; in DMDATA, 3 bytes per answer to one slot). accepted does not mean the target received it:
   whether it arrived is seen from the console output (echo and so on).
-- **Whether a dmseq console is answering**: a target that outputs or looks for input emits a frame at least once per the long wait plus the short wait
-  (the "timeout" of [dmseq](../interfaces/target-console-dmseq.md)). If no valid frame has been read for 3 s while unsynchronized, the user
-  may be told that the dmseq console is not answering. A target that neither outputs nor reads input emits nothing, so this is not evidence that
-  there is no console.
+- **Whether a dmseq console is answering**: after begin(), a dmseq target always has a frame (data or empty) placed
+  (the "Target rules" of [dmseq](../interfaces/target-console-dmseq.md)). If no valid frame has been read for 3 s while unsynchronized, the user
+  may be told that the dmseq console is not answering (no begin(), another mechanism, or the hart halted).
 - **Limits of SDI and DMDATA**: these 2 mechanisms have no numbers on slots, so when a wire write is lost, the same slot can arrive twice (duplication), and in DMDATA
   input bytes carried in an answer can be lost. If neither duplication nor loss is allowed, use dmseq ([dmseq](../interfaces/target-console-dmseq.md)).
 - **When the hart is halted**: the probe does not read the console while the hart is halted ([console](../interfaces/oep-if-console.md) §3). If you change

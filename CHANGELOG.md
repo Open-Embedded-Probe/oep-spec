@@ -4,6 +4,13 @@
 
 OEP v1は凍結前。現行の規範文書とregistryが仕様を定め、実装は対応するcommit/tagを明記する。core/transportsの変更方針と正式凍結の手続きは[版と安定性](docs/versioning.ja.md)に従う。
 
+- **dmseq の target は待たない（target-console-dmseq、console §2。互換なし）**: target は郵便受けを見るだけで答えを待って止まらず、
+  いつもフレーム（データか空）を置く。最後の有効な答えから 100 ms で host の有無を決め、居ない間の書込みは捨てる。居る間に送りの置き場が
+  満ちたら host の速さで待ってよく、待つ間に host が居なくなれば捨てる。20 ms / 1 s の待ちとタイムアウトの出し直しは無くなった。status の
+  bit6 は TO から **D**（前のデータのフレームの後に target が捨てた）に変わり、捨てた後の最初のデータのフレームに立つ。host は D の付いた
+  payload の前を行の切れ目として扱い、OEP probe は lost の印（detail 0x40）を付ける。registry の
+  `[interface.enum.mark_detail_lost] target_timeout` は `target_discard` に改名（値は同じ 0x40）。host の要件として、ストリームを開いている
+  間は答えの間隔を 100 ms より十分短く保ち、ストリームを閉じたらすぐ答えるのをやめる。
 - **spi-target の sck_filter（fixture §4。任意）**: configure の TLV sck_filter（u8、critical。1 で掛ける）で、SCK の入力の sck_filter_ns
   （describe の tag 0x43、u32）より短いパルスを数えない。遅いエッジや隣の線のひげで余分なエッジを数え、MISO が先に進むのを防ぐ。掛けている間は
   SCK の High と Low がどちらも sck_filter_ns より長い転送だけを受ける。features の bit1 で宣言する。registry の

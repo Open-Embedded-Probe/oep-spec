@@ -505,10 +505,9 @@ captureの世代は同じboot内で使い回さない。0xFFFFFFFFを使い切�
   accepted が count より少なければ、残りを少し待ってから送る（列は target が
   受け取った分だけ空く。dmseq では target の 1 つのフレームへの答えにつき 2 byte、DMDATA では 1 つの枠への答えにつき 3 byte）。accepted は target が受け取ったことでは
   ない: 届いたかはコンソールの出力（エコーなど）で見る。
-- **dmseq のコンソールが答えているか**: 出力するか入力を見に行く target は、少なくとも長い待ちに短い待ちを足した時間
-  （[dmseq](../interfaces/target-console-dmseq.ja.md) の「タイムアウト」）に 1 回フレームを出す。未同期のまま 3 s の間有効なフレームを
-  読まなかったら、dmseq のコンソールが答えていないと利用者に伝えてよい。出力も入力の読みもしない target は何も出さないので、これは
-  コンソールが無いことの証拠ではない。
+- **dmseq のコンソールが答えているか**: dmseq の target は begin() の後、いつもフレーム（データか空）を置いている
+  （[dmseq](../interfaces/target-console-dmseq.ja.md) の「target の規則」）。未同期のまま 3 s の間有効なフレームを読まなかったら、dmseq の
+  コンソールが答えていない（begin() していない、別の方式、hart が止まっている）と利用者に伝えてよい。
 - **SDI と DMDATA の限界**: この 2 つの方式は枠に番号を持たないので、線の書き込みが失われると、同じ枠が 2 回届いたり（重複）、DMDATA では
   答えに載せた入力の byte が失われたりしうる。重複も欠落も許されないなら dmseq を使う（[dmseq](../interfaces/target-console-dmseq.ja.md)）。
 - **hart を止めたとき**: probe は hart が止まっている間コンソールを読まない（[コンソール](../interfaces/oep-if-console.ja.md) §3）。dmi で抽象コマンドを使って

@@ -629,7 +629,7 @@ ndmreset = 1
 havereset = 1
 resync = 2
 [interface.enum.mark_detail_lost]
-target_timeout = 0x40           # console-specific detail of the common lost kind
+target_discard = 0x40           # console-specific detail of the common lost kind: the target discarded output (dmseq D)
 [interface.names.mechanism]     # the standard mechanisms (oep-if-console §3); others are reverse-DNS names
 sdi = "target to host, DATA0 mailbox (§3.1)"
 dmdata = "both ways, DATA0 mailbox (§3.2)"
