@@ -127,12 +127,10 @@ The target decides whether a host is there from the time since it last received 
 - **There**: less than 100 ms since the last valid answer.
 - **Not there**: no valid answer received yet since begin(), or 100 ms or more since the last valid answer.
 
-The target measures this time in a way that advances even while interrupts are disabled.
-
 - What is written **while no host is there** is discarded without waiting. After a discard, the next data frame put out has D set.
 - What is written **while a host is there** goes into the send buffer. When the buffer is full, the target MAY wait until the host answers and
   makes room (it goes at the host's pace, like a UART's sending). If the host goes away while it waits, it stops waiting and discards the rest
-  (D set).
+  (D set). The 100 ms of this wait is measured in a way that advances even while interrupts are disabled (so that the wait always ends).
 
 As it never stops to wait for an answer, all a target pays while no host is there is one read of DATA0 per write.
 
