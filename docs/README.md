@@ -23,6 +23,7 @@ This directory holds the normative text for the protocol as a whole, the common 
 | Check at which layer to test peripherals, and what the probe's functions can test | [Layers of peripheral testing and probe functions](peripheral-testing.md) |
 | Look up terms | [Glossary](glossary.md) |
 | Handle safety and trust in the connected party | [Safety and security](security.md) |
+| Consider the overall design of authentication and authorization (draft) | [Authentication and authorization](authentication.md) |
 | Identify USB devices | [USB identity](usb-identity.md) |
 | Check revisions and compatibility | [Versions and stability](versioning.md) |
 | Decide which repository holds information | [Responsibilities between repositories](repository-boundaries.md) |
