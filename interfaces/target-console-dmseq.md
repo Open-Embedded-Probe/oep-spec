@@ -125,8 +125,15 @@ again. 0 is not handled by rule 1. For other words with bit 7 = 0:
 The target decides whether a host is there from the time since it last received a valid answer (the ack of rule 2).
 
 - **There**: less than 100 ms since the last valid answer.
-- **Not there**: no valid answer received yet since begin(), or 100 ms or more since the last valid answer.
+- **Not known**: after begin(), or after the target itself was away (a sleep, a halt and so on: more than 100 ms without looking at DATA0).
+  It lasts until a valid answer is received or 1 s has passed since then.
+- **Not there**: 100 ms or more since the last valid answer, or 1 s passed while not known.
 
+Right after a start, or right after the target is back, a host takes time to answer (while a probe brings the wire back, for example). Not
+known is there so that what is written meanwhile is not lost.
+
+- What is written **while not known** goes into the send buffer without waiting. What does not fit is discarded (D set). When it becomes not
+  there, what is left in the buffer is discarded (D set).
 - What is written **while no host is there** is discarded without waiting. After a discard, the next data frame put out has D set.
 - What is written **while a host is there** goes into the send buffer. When the buffer is full, the target MAY wait until the host answers and
   makes room (it goes at the host's pace, like a UART's sending). If the host goes away while it waits, it stops waiting and discards the rest
