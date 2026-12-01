@@ -4,6 +4,9 @@
 
 OEP v1は凍結前。現行の規範文書とregistryが仕様を定め、実装は対応するcommit/tagを明記する。core/transportsの変更方針と正式凍結の手続きは[版と安定性](docs/versioning.ja.md)に従う。
 
+- **riscv-dm のほかの hart（debug §4）**: 高水準の op が DATA0 / DATA1 を使う間、probe は DM の走っているほかの hart を止め、戻した後に
+  止めたものだけを走らせ直す。ほかの hart のコード（コンソールの方式）が DATA0 / DATA1 を書き、op の抽象コマンドとぶつかるため
+  （CH32H417 の V5F の dmseq）。ほかの hart の有無を確かめられない DM では触らない。
 - **dmseq の target は待たない（target-console-dmseq、console §2。互換なし）**: target は郵便受けを見るだけで答えを待って止まらず、
   いつもフレーム（データか空）を置く。最後の有効な答えから 100 ms で host の有無を決め、居ない間の書込みは捨てる。begin() の後と target 自身が止まっていた後は、
   答えを受けるか 1 秒経つまで有無を決めず（分からない）、その間の書込みは置き場に入れる。居る間に送りの置き場が

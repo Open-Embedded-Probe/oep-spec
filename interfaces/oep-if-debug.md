@@ -339,6 +339,13 @@ A request starts with connection(u32).
 - **Scope of ops other than dmi (high-level ops)**: they handle only hart 0 of RV32 (addresses, register values and pc are u32). Within a high-level op the probe sets
   hartsel of DMCONTROL to 0, and **returns with it set to 0** (a hartsel the host chose with dmi applies only within that dmi request). Other harts are
   handled by the host with dmi.
+- **Other harts**: when the DM has other harts and they run, their code (a console's mechanism, for example) writes DATA0 / DATA1 and
+  collides with a high-level op's abstract commands. While a high-level op uses DATA0 / DATA1 (from keeping their values before use until
+  they are written back and checked), the probe halts the other harts that run, and after writing back it runs again only those it halted.
+  It does not touch a hart that was already halted. If it cannot halt the other harts, it does not run the op; if it cannot run them again,
+  that is a cleanup failure below. On a DM where it cannot tell whether other harts exist (one that takes hartsel but sets no
+  allnonexistent for a hart that does not exist), it does not touch other harts.
+  - (Informative) When the host uses abstract commands through dmi while other harts run, they collide the same way.
 
 **Cleanup of an op**: success of a high-level op is returned only when all of the cleanup in the table below is done.
 What is restored is the values the op used temporarily. The effects of halt/resume/reset and memory writes the host asked for remain.
