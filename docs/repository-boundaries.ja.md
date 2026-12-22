@@ -9,7 +9,7 @@
 | `oep-spec` | プロトコルの規範、標準インターフェース、wire 番号の registry、生成物、共有テストベクタ、適合要件、互換性方針 | 実装コード、platform 固有値、製品の使い方、実機試験結果、調査ログ、適用済み提案 |
 | `oep-probe-arduino` | Arduino probe の実装、対応 board と profile、pin・memory・timing の制約、firmware の build・unit test・release、プロジェクト VID:PID の利用条件 | OEP の規範そのもの、host や利用アプリケーションの仕様 |
 | `oep-client-python` | Python host library と CLI、適合の試験、仮想ベンチ、target 固有処理、実機を使う結合試験と結果、Python API の互換性 | OEP の規範そのもの、probe firmware の実装条件 |
-| `oep-client-js` | JavaScript host library、browser / Node の接続処理、JS API とその試験 | OEP の規範そのもの、他言語 client の設計 |
+| `oep-client-js` | プローブの作成・設定・保守をする Web ページ、それが使う JavaScript の host のコードと browser の接続処理、その試験 | OEP の規範そのもの、他言語 client の設計、配布するライブラリとしての JS API |
 | `wireskein` | 取得・解析・記録のアプリケーション、WireSkein ファイル形式、OEP を利用する capture workflow | OEP capture interface の規範 |
 | `wireskein-web` | WireSkein の browser UI と web library | OEP および WireSkein ファイル形式の正 |
 | `pytest-embedded-wireskein` | pytest との統合、test run の保存・照合方法 | OEP、probe、WireSkein の各仕様 |

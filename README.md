@@ -54,7 +54,8 @@ The root holds this guide, the [contribution procedure](CONTRIBUTING.md), the [c
 
 - `oep-spec`: the protocol, registry, generated files, shared test vectors, conformance requirements
 - `oep-probe-arduino`: the probe implementation, platform-specific constraints, firmware build and tests
-- `oep-client-python` / `oep-client-js`: host implementations, API, CLI, implementation tests
+- `oep-client-python`: the host implementation, API, CLI, conformance tests, implementation tests
+- `oep-client-js`: the web page that makes, sets up and maintains probes, and the JavaScript host code it uses
 - `wireskein` / `wireskein-web` / `pytest-embedded-wireskein`: applications that use OEP, and their own data formats and operation
 
 Implementation-specific procedures, hardware measurements, product constraints, investigation logs, applied proposals and review replies are not copied into this repository. Only the final rules, and the reasons needed for decisions that are hard to change later, stay in the current documents. Past history can be found in the Git history.

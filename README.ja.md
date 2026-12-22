@@ -53,7 +53,8 @@ wire 上の数値は registry が唯一の定義である。文書と registry �
 
 - `oep-spec`: プロトコル、registry、生成物、共有テストベクタ、適合要件
 - `oep-probe-arduino`: probe 実装、platform 固有の制約、firmware のビルドと試験
-- `oep-client-python` / `oep-client-js`: host 実装、API、CLI、実装試験
+- `oep-client-python`: host 実装、API、CLI、適合の試験、実装試験
+- `oep-client-js`: プローブの作成・設定・保守をする Web ページと、それが使う JavaScript の host のコード
 - `wireskein` / `wireskein-web` / `pytest-embedded-wireskein`: OEP を利用するアプリケーションと、それぞれのデータ形式・運用
 
 実装固有の手順、実機測定、製品の制約、調査ログ、適用済み提案、レビュー回答はこのリポジトリに複製しない。最終的な規則と、将来変更しにくい判断に必要な理由だけを現行文書へ残す。過去の経緯は Git 履歴で確認できる。
