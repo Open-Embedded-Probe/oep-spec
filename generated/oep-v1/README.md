@@ -1,6 +1,6 @@
 # OEP v1 generated constants
 
-[日本語](README.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 The constants generated from [registry/oep-v1.toml](../../registry/oep-v1.toml), one file per implementation language.
 

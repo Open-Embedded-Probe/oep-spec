@@ -1,6 +1,6 @@
 # OEP interface: common parts v1
 
-[日本語](oep-if-common.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](oep-if-common.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [Versions and stability](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md). This document defines parts that several interfaces whose names start with `oep.` use in the same form.
 The parts are not the core. A part applies to an interface only when the document of that interface says it uses the part

@@ -1,6 +1,6 @@
 # Defining and checking your own interface
 
-[日本語](extension-development-guide.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](extension-development-guide.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **guide** (not normative). The requirements for definitions follow [core §12](oep-core.md#12-extension-rules-how-to-write-an-interface), and the requirements for conformance follow [conformance checks](conformance.md).
 It shows the format and the way to proceed for a project that uses OEP to make the specification and checks of its own functions.
@@ -71,7 +71,7 @@ Distinguish not applicable, when a particular configuration is absent, from not 
 First check small configurations, invariance on refusal and lifetimes with representative cases, and feed the results back into reviewing the specification.
 A PASS of selected cases carries its check scope; to claim full conformance, check all contracts that apply in the [conformance requirements](conformance.md).
 The calling project passes the choice of equipment, wiring, stimuli and observation explicitly. The location or inventory of particular equipment is not embedded in the common checker.
-Record in the results the SPEC commit/tag, the probe firmware, the capabilities used, the identification of the checker and configuration, the requests/answers and the observations.
+Record in the results the SPEC commit, the probe firmware, the capabilities used, the identification of the checker and configuration, the requests/answers and the observations.
 
 ## When extending
 

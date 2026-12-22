@@ -1,6 +1,6 @@
 # OEP interfaces
 
-[日本語](README.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **guide** (not normative). A list of the documents of the interfaces whose names start with `oep.`. The normative text is in each document; the core is [OEP core](../docs/oep-core.md) and
 [OEP transports](../docs/oep-transports.md). The only definition of the numbers is [`registry/oep-v1.toml`](../registry/oep-v1.toml). The Japanese and English documents are maintained together ([versioning](../docs/versioning.md) §2).

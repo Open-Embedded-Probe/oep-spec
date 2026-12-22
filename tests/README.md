@@ -1,6 +1,6 @@
 # Automated checks of the specification
 
-[日本語](README.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 This directory holds only checks of the current specification itself.
 

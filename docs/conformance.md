@@ -1,10 +1,10 @@
 # Conformance to OEP v1
 
-[日本語](conformance.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](conformance.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **guide** (not normative). It adds no rules. Each line points at the normative document that holds the rule, and where this document and the normative document disagree, the normative document is
 right. It answers one question: what probes and hosts do to conform to OEP v1, and how implementers check it.
-The conformance clause itself is [core](oep-core.md) §1.2.
+The conformance clause itself is [core](oep-core.md) §1.2; the tests that are the criterion of conformance are in [versions and stability](versioning.md) §6.
 
 ## 3 stages of conformance checks
 
@@ -18,7 +18,7 @@ Define the specification first, then build independent checks. After the core is
 
 The first 2 stages are also used for third-party extensions. The 3rd stage builds checks of "initial state → request → answer → observable side effects → cleanup" from the normative clauses, and is maintained as a template also usable for testing third-party extensions. Specific ops and wiring are given by an adapter, and implementation-specific expected values are not mixed into the common pass/fail conditions.
 
-Results record the stage, clause, case ID, scope executed, SPEC commit/tag, registry hash, implementation version, transport, unit, conditions, requests/answers and observations. A PASS is the success of the cases executed, and is not taken to mean full conformance. Items not checked, not applicable, lacking equipment, or not executable because a precondition failed are kept apart. Specification violations, configuration mistakes and implementations not yet following are not skipped as lack of equipment.
+Results record the stage, clause, case ID, scope executed, SPEC commit, registry hash, implementation version, transport, unit, conditions, requests/answers and observations. A PASS is the success of the cases executed, and is not taken to mean full conformance. Items not checked, not applicable, lacking equipment, or not executable because a precondition failed are kept apart. Specification violations, configuration mistakes and implementations not yet following are not skipped as lack of equipment.
 
 Before settling the core, make at least the following checkable independently. Self-consistency of vectors, the behaviour of virtual endpoints, the behaviour of hardware and electrical observation are separate evidence.
 

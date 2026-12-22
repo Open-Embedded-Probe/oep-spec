@@ -1,6 +1,6 @@
 # Open Embedded Probe — probe development guide
 
-[日本語](probe-development-guide.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](probe-development-guide.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **guide** (not normative). For people who build probes, it collects practical ways to meet what [OEP core](oep-core.md) and
 the `oep-if-*.md` documents require of a probe, and the traps people tend to fall into. Where it disagrees with the normative text, the normative text is right. The host side is in the [host development guide](host-development-guide.md).

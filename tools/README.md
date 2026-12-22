@@ -1,6 +1,6 @@
 # Generation and check tools of the specification
 
-[日本語](README.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 This directory holds tools that generate the constants and shared vectors in the specification repository and check that they match the committed output. They run with the standard library of Python 3.11 or later.
 

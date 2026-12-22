@@ -1,6 +1,6 @@
 # Open Embedded Probe — settings file v1
 
-[日本語](oep-settings-file.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](oep-settings-file.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [versions and stability](versioning.md).
 This document defines the shape of the file, and the procedure, by which a host exports a probe's settings ([OEP core](oep-core.md) §13) and memo area ([oep.probe.memo](../interfaces/oep-if-memo.md)),

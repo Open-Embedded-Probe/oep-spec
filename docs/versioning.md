@@ -1,6 +1,6 @@
 # OEP versions and stability
 
-[日本語](versioning.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](versioning.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **guide** (not normative). It collects the promises about what does not change. The rules themselves are in [OEP core](oep-core.md) (core §2.3, §2.5, §2.8, §7.1, §12) and at the head of the core and of `registry/oep-v1.toml`;
 where this page disagrees with them, they are right.
@@ -15,13 +15,14 @@ where this page disagrees with them, they are right.
 | **Interface name** | list | When the meaning of the interface changes (a different name is a different interface) |
 | **Registry schema** | `[registry] schema` (1) | When the layout of the registry file changes (not on the wire) |
 | **REGISTRY_HASH** | The generated files | When any byte of the registry changes. It only shows whether the generated code matches the registry and says nothing about compatibility on the wire |
-| **Specification release** | A git tag of this repository (§6) | When normative text or the registry changes |
+| **Text of the specification** | The commit of this repository (§6) | When normative text or the registry changes |
 
-## 2. Frozen at `v1.0.0`
+## 2. The freeze
 
-OEP v1 freezes at the tag `v1.0.0` of this repository (§6). The rules of §3 to §7 apply to tagged versions.
+OEP v1 freezes with release 1.0.0 of `oep-client-python`, which holds the conformance tests. The rules of §3 to §7 apply from the commit of the
+specification that release follows (`tests/vectors/SPEC_COMMIT`) on.
 
-Commits before `v1.0.0` are intermediate versions, not yet settled.
+Commits before it are intermediate versions, not yet settled.
 
 - Breaking changes go in **without raising any revision**. Revision 1 alone cannot decide compatibility: two implementations made from
   different commits may both say revision 1 and still not work together. So an implementation of an intermediate version states its commit.
@@ -33,8 +34,8 @@ Commits before `v1.0.0` are intermediate versions, not yet settled.
   contradiction is shown, or a counterexample where independent implementations cannot work.
 
 **Language of the documents**: every Japanese document (`.ja.md`) has an English document (`.md`) with the same name without `.ja`, and the two are
-maintained together (a change to one is made to the other in the same change). From `v1.0.0` English is normative and Japanese is the translation.
-Before `v1.0.0` the Japanese text is authoritative, and each English document says so at its top.
+maintained together (a change to one is made to the other in the same change). From the freeze English is normative and Japanese is the translation.
+Before the freeze the Japanese text is authoritative, and each English document says so at its top.
 
 ## 3. What the freeze stops
 
@@ -92,20 +93,25 @@ A probe that raises an interface revision should, where it can, keep offering th
 - The value of a key does not change (frozen numbers, §3). A value removed after the freeze stays as retired and is not used for another meaning. To try something, use an interface under your own reverse-DNS name (core §12).
 - New table kinds, and new keys of interfaces or ops, are registry changes by pull request (CONTRIBUTING).
 
-## 6. Specification releases
+## 6. Versions of the specification and the conformance tests
 
-- This repository gets a **git tag `vMAJOR.MINOR.PATCH`**, pushed together with the commit it points at.
-  - MAJOR is the protocol revision (protocol revision 1 is `v1.y.z`).
-  - MINOR increases with the additions of §4, a new interface or a new interface revision, and additions to the registry.
-  - PATCH increases with errata that do not change behaviour: wording, translation, guides, records, tools.
-- **The first tag is `v1.0.0`**; it is both the official release and the freeze. No tag is made before it.
-- A tag is put only on a commit where `python3 tools/oepgen1.py --check` and `python3 tools/oepvectors1.py --check` pass and `cd tests && uv run pytest`
-  passes.
-- The root **CHANGELOG.md** lists the changes of each release (date, tag, commit), and changes up to the next tag are collected in the "Unreleased" section. Every change to normative text or
-  the registry has an entry. Wording-only changes may be grouped.
-- An implementation writes the tag it implements (in its README), together with the protocol and interface revisions it handles. A probe
-  may also put the tag in the free text `firmware` (0x40) of the fn 0 describe, so that a host can show it when it investigates a mismatch.
+- This repository has neither release versions nor tags. A version of the specification is named by its **commit**.
+- **The criterion of conformance to OEP v1 is the conformance tests of `oep-client-python`**
+  ([entry point](https://github.com/Open-Embedded-Probe/oep-client-python/blob/main/docs/conformance-checks.md)).
+  Their [rule-by-rule table](https://github.com/Open-Embedded-Probe/oep-client-python/blob/main/docs/trace/README.md) ties each normative rule to the
+  tests that check it, or to the reason it cannot be tested. The tests pin the reviewed text of the specification by its hash.
+- Expected values are made from the clauses of the specification, not from the behaviour of an implementation. After the freeze, existing expected
+  values do not change. An addition of §4 comes with its tests.
+- Where a document and the tests disagree after the freeze, the tests are right and the document is corrected as errata (§7). For a rule without a
+  test, the document is right.
+- A passing test shows only the items that were run ([conformance](conformance.md)).
+- An implementation follows a commit where `python3 tools/oepgen1.py --check` and `python3 tools/oepvectors1.py --check` pass and
+  `cd tests && uv run pytest` passes.
+- The root **CHANGELOG.md** lists the changes to normative text and the registry, newest first. Wording-only changes may be grouped.
+- An implementation writes the commit of the specification it follows (in its README, for example), together with the protocol and interface
+  revisions it handles. A probe may also put the commit in the free text `firmware` (0x40) of the fn 0 describe, so that a host can show it when it
+  investigates a mismatch.
 
 ## 7. Errata after the freeze
 
-Errata that only fix wording are PATCH. Those that change behaviour are rule changes and follow the revision rules above and [CONTRIBUTING](../CONTRIBUTING.md).
+Errata that only fix wording raise no revision. Those that change behaviour are rule changes and follow the revision rules above and [CONTRIBUTING](../CONTRIBUTING.md).

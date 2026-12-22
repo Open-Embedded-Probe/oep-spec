@@ -13,13 +13,14 @@
 | **インターフェースの名前** | list | インターフェースの意味が変わるとき（名前が違えば別のインターフェース） |
 | **registry の schema** | `[registry] schema`（1） | registry のファイルの形が変わるとき（線の上ではない） |
 | **REGISTRY_HASH** | 生成したファイル | registry のどこかの byte が変わるとき。生成したコードが registry と合うかを示すだけで、線の上の互換については何も言わない |
-| **仕様のリリース** | このリポジトリの git のタグ（§6） | 規範の文か registry が変わるとき |
+| **仕様の本文** | このリポジトリの commit（§6） | 規範の文か registry が変わるとき |
 
-## 2. `v1.0.0` で凍結する
+## 2. 凍結
 
-OEP v1 は、このリポジトリのタグ `v1.0.0`（§6）で凍結する。タグの付いた版には §3〜§7 の規則が掛かる。
+OEP v1 は、適合の試験を持つ `oep-client-python` の 1.0.0 のリリースで凍結する。そのリリースが対応する仕様の commit
+（`tests/vectors/SPEC_COMMIT`）から先には、§3〜§7 の規則が掛かる。
 
-`v1.0.0` より前の commit は、固まる前の途中の版である。
+それより前の commit は、固まる前の途中の版である。
 
 - 壊す変更も **どの revision も上げずに** 入る。revision 1 だけでは互換性を判定できず、違う commit から作った 2 つの実装が、どちらも
   revision 1 と言いながらつながらないことがある。だから、途中の版に合わせた実装は、その commit を明記する。
@@ -29,7 +30,7 @@ OEP v1 は、このリポジトリのタグ `v1.0.0`（§6）で凍結する。�
   状態表を足さず、機能は任意のインターフェースで定義する。既存の契約を変えるのは、矛盾、または独立した実装が成立しない反例を示したときだけ。
 
 **文書の言語**: どの日本語の文書（`.ja.md`）にも、同じ名前から `.ja` を除いた英語の文書（`.md`）を置き、同時に保守する（片方を変えたら、同じ変更で
-もう片方も変える）。`v1.0.0` からは英語を規範、日本語を対訳とする。`v1.0.0` より前は日本語が正で、英語の文書は冒頭でそう示す。
+もう片方も変える）。凍結からは英語を規範、日本語を対訳とする。凍結より前は日本語が正で、英語の文書は冒頭でそう示す。
 
 ## 3. 凍結が止めるもの
 
@@ -87,20 +88,22 @@ OEP v1 は、このリポジトリのタグ `v1.0.0`（§6）で凍結する。�
 - キーの値は変わらない（凍結した数、§3）。凍結後に外した値は retired として残し、別の意味に使わない。何かを試すときは、自分の逆 DNS の名前のインターフェースを使う（core §12）。
 - 新しい表の種類や、インターフェースや op の新しいキーは、pull request による registry の変更（CONTRIBUTING）。
 
-## 6. 仕様のリリース
+## 6. 仕様の版と適合の試験
 
-- このリポジトリに **git のタグ `vMAJOR.MINOR.PATCH`** を付け、指す commit と一緒に push する。
-  - MAJOR はプロトコルの revision（プロトコルの revision 1 は `v1.y.z`）。
-  - MINOR は §4 の追加、新しいインターフェースか新しいインターフェースの revision、registry への追加で増える。
-  - PATCH は振る舞いを変えない errata で増える: 文言、訳、ガイド、記録、道具。
-- **最初のタグは `v1.0.0`** で、正式リリースと凍結を兼ねる。その前のタグは付けない。
-- タグは、`python3 tools/oepgen1.py --check` と `python3 tools/oepvectors1.py --check` が通り、`cd tests && uv run pytest`
-  が通る commit にだけ付ける。
-- 根の **CHANGELOG.md** にリリースごとの変更（日付、タグ、commit）を並べ、次のタグまでの変更は「Unreleased」の節に集める。規範の文か
-  registry の変更はすべて項を持つ。文言だけの変更はまとめてよい。
-- 実装は、実装したタグを（README に）、扱うプロトコルとインターフェースの revision と一緒に書く。probe は、
-  fn 0 の describe の `firmware`（0x40）の自由な文にもタグを入れてよい。host が食い違いを調べるときに見せられるように。
+- このリポジトリにはリリースの版もタグも付けない。仕様の版は **commit** で指す。
+- **OEP v1 への適合の基準は、`oep-client-python` の適合の試験である**
+  （[試験の入口](https://github.com/Open-Embedded-Probe/oep-client-python/blob/main/docs/conformance-checks.ja.md)）。
+  [規則ごとの対応表](https://github.com/Open-Embedded-Probe/oep-client-python/blob/main/docs/trace/README.ja.md) が、規範の規則 1 つずつに、
+  それを確かめる試験か、試験できない理由を結び付ける。試験は、見直した仕様の本文をハッシュで固定する。
+- 期待値は仕様の条項から作り、実装の振る舞いからは作らない。凍結の後は、既にある期待値を変えない。§4 の追加には試験を足す。
+- 凍結の後に文書と試験が食い違ったら、試験を正とし、文書を errata（§7）で直す。試験の無い規則は、文書が正である。
+- 試験の成功が示すのは、実行した項目だけである（[適合](conformance.ja.md)）。
+- 実装が対応する commit は、`python3 tools/oepgen1.py --check` と `python3 tools/oepvectors1.py --check` が通り、
+  `cd tests && uv run pytest` が通るものにする。
+- 根の **CHANGELOG.md** に、規範の文と registry の変更を新しい順に並べる。文言だけの変更はまとめてよい。
+- 実装は、対応する仕様の commit を、扱うプロトコルとインターフェースの revision と一緒に書く（README など）。probe は、
+  fn 0 の describe の `firmware`（0x40）の自由な文にも commit を入れてよい。host が食い違いを調べるときに見せられるように。
 
 ## 7. 凍結の後の errata
 
-文言だけを直す errata は PATCH。振る舞いを変えるものは規則の変更で、上の revision の決まりと [CONTRIBUTING](../CONTRIBUTING.ja.md) に従う。
+文言だけを直す errata は、どの revision も上げない。振る舞いを変えるものは規則の変更で、上の revision の決まりと [CONTRIBUTING](../CONTRIBUTING.ja.md) に従う。

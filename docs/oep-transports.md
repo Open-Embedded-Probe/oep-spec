@@ -1,6 +1,6 @@
 # Open Embedded Probe — transports and frames (OEP transports) v1
 
-[日本語](oep-transports.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](oep-transports.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [versions and stability](versioning.md).
 This document defines how OEP messages are carried: transports and their frames, how a host finds and opens a probe's ports (how USB is recognized, how TCP probes are found, the probing rule, how ports are chosen),

@@ -8,7 +8,7 @@
 |---|---|---|
 | `oep-spec` | プロトコルの規範、標準インターフェース、wire 番号の registry、生成物、共有テストベクタ、適合要件、互換性方針 | 実装コード、platform 固有値、製品の使い方、実機試験結果、調査ログ、適用済み提案 |
 | `oep-probe-arduino` | Arduino probe の実装、対応 board と profile、pin・memory・timing の制約、firmware の build・unit test・release、プロジェクト VID:PID の利用条件 | OEP の規範そのもの、host や利用アプリケーションの仕様 |
-| `oep-client-python` | Python host library と CLI、仮想ベンチ、target 固有処理、実機を使う結合試験と結果、Python API の互換性 | OEP の規範そのもの、probe firmware の実装条件 |
+| `oep-client-python` | Python host library と CLI、適合の試験、仮想ベンチ、target 固有処理、実機を使う結合試験と結果、Python API の互換性 | OEP の規範そのもの、probe firmware の実装条件 |
 | `oep-client-js` | JavaScript host library、browser / Node の接続処理、JS API とその試験 | OEP の規範そのもの、他言語 client の設計 |
 | `wireskein` | 取得・解析・記録のアプリケーション、WireSkein ファイル形式、OEP を利用する capture workflow | OEP capture interface の規範 |
 | `wireskein-web` | WireSkein の browser UI と web library | OEP および WireSkein ファイル形式の正 |
@@ -20,7 +20,7 @@
 
 1. 相互運用契約を変える必要があれば、`oep-spec` の規範、registry、ベクタを先に変更する。
 2. 仕様の条項から適合テストを作り、コア → 共通インターフェース → OEPインターフェース固有の順に契約を固める。検査器は実装の現在の振る舞いから期待値を作らない。
-3. 各実装は、契約が固まった段階で、対応する仕様の commit または tag を明記して追随する。
+3. 各実装は、契約が固まった段階で、対応する仕様の commit を明記して追随する。
 4. 実装で見つかった制約が共通契約を変えないなら、その実装の文書にだけ記録する。
 5. 複数実装に共通する必須動作になったときだけ、製品名や測定履歴を除いた規則として `oep-spec` へ戻す。
 

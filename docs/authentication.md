@@ -1,6 +1,6 @@
 # OEP authentication and authorization (draft of the overall design)
 
-[日本語](authentication.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](authentication.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **draft** (not normative). It is not yet in the normative documents. The whole is decided first, then how much of it goes into the normative text.
 

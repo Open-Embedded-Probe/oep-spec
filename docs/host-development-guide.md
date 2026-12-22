@@ -1,6 +1,6 @@
 # Open Embedded Probe — host development guide
 
-[日本語](host-development-guide.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](host-development-guide.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **guide** (not normative). For people who write hosts, it collects practical ways to meet what [OEP core](oep-core.md) and
 the `oep-if-*.md` documents require, and the traps people tend to fall into. Where it disagrees with the normative text, the normative text is right.

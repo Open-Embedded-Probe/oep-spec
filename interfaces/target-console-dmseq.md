@@ -1,6 +1,6 @@
 # OEP console mechanism dmseq
 
-[日本語](target-console-dmseq.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](target-console-dmseq.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [Versions and stability](../docs/versioning.md). This document specifies the framing of the mechanism `dmseq` of `oep.target.console` ([Console](oep-if-console.md) §3).
 

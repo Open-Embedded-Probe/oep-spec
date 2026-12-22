@@ -32,6 +32,6 @@ cd tests && uv run pytest
 
 ## 互換性
 
-凍結（`v1.0.0`）の後の互換性と revision の規則は [版と安定性](docs/versioning.ja.md) に従う。
+凍結の後の互換性と revision の規則は [版と安定性](docs/versioning.ja.md) に従う。
 
 貢献は [MIT License](LICENSE) のもとで行う。

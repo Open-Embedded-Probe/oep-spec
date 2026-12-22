@@ -1,6 +1,6 @@
 # OEP v1 glossary
 
-[日本語](glossary.ja.md) - until OEP v1.0.0 the Japanese text is authoritative.
+[日本語](glossary.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
 
 Status: **guide** (not normative). It lists the terms the specification defines and the terms it uses with a fixed meaning, with the section that defines each and the correspondence between English and Japanese.
 The meaning here is a short summary; the definition is the linked section. Where they disagree, the normative text is right.
