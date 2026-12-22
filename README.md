@@ -6,10 +6,11 @@ Open Embedded Probe (OEP) is a protocol by which embedded-development probes (de
 
 ## Status and language
 
-OEP v1 is before its freeze. Until the freeze, incompatible changes can go in without changing the revision, so an implementation states the Git commit or tag of the specification it follows.
-The existing contracts of the core and transports are [provisionally fixed](docs/versioning.md#21-provisional-fixing-of-the-core), and ordinary functional additions are made in optional interfaces.
+OEP v1 freezes at the tag `v1.0.0` of this repository. Commits before the tag are intermediate versions, where incompatible changes go in without
+changing the revision. An implementation states the tag of the specification it follows (for an intermediate version, the Git commit).
 
-The Japanese documents (`.ja.md`) and the English ones (`.md`) are maintained together. Until the freeze (the official `v1.0.0` release) the Japanese text is authoritative and the English one its translation; from the freeze English is normative and Japanese the translation ([versioning](docs/versioning.md) §2).
+The Japanese documents (`.ja.md`) and the English ones (`.md`) are maintained together. From `v1.0.0` English is normative and Japanese is the
+translation; before it the Japanese text is authoritative ([versions and stability](docs/versioning.md) §2).
 
 ## Sources of truth of the specification
 

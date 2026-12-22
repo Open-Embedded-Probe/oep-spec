@@ -17,24 +17,24 @@ where this page disagrees with them, they are right.
 | **REGISTRY_HASH** | The generated files | When any byte of the registry changes. It only shows whether the generated code matches the registry and says nothing about compatibility on the wire |
 | **Specification release** | A git tag of this repository (§6) | When normative text or the registry changes |
 
-## 2. Before the freeze (now)
+## 2. Frozen at `v1.0.0`
 
-OEP v1 is before its freeze. Until the freeze, breaking changes go in **without raising any revision**. Since revision 1 alone cannot decide compatibility, an implementation states the specification commit or tag it follows. Numbers removed before the freeze may be reused. The specification keeps no migration steps between pre-freeze versions.
+OEP v1 freezes at the tag `v1.0.0` of this repository (§6). The rules of §3 to §7 apply to tagged versions.
 
-The freeze happens with the official `v1.0.0` release (§6). Every Japanese document (`.ja.md`) has an English document (`.md`) with the same name without `.ja`, and the two are maintained together (a change to one is made to the other in the same change). Until the freeze the Japanese text is authoritative and the English one its translation, and each English document says so at its top. From `v1.0.0` English is normative and Japanese is the translation.
+Commits before `v1.0.0` are intermediate versions, not yet settled.
 
-### 2.1 Provisional fixing of the core
+- Breaking changes go in **without raising any revision**. Revision 1 alone cannot decide compatibility: two implementations made from
+  different commits may both say revision 1 and still not work together. So an implementation of an intermediate version states its commit.
+- Numbers removed in an intermediate version may be reused. The specification keeps no migration steps between intermediate versions.
+- The existing contracts of the core and transports (messages and frames, the operations of fn 0, discovery and identification, TLVs and unknown
+  values, resending, session and lease, the general rules for channels and resources, the common contract of notifications and extensions, and the
+  registry numbers, widths and time conditions they use) are the basis for implementations in intermediate versions too. No mandatory operation,
+  declaration or state table is added to them; functions are defined in optional interfaces. An existing contract changes only when a
+  contradiction is shown, or a counterexample where independent implementations cannot work.
 
-Ahead of the official freeze, the existing contracts of the core and transports are fixed as the basis for implementations.
-The scope is messages / frames, the 8 operations of fn 0, discovery and identification, TLVs and unknown values, resending, session / lease, the general rules for channels and resources, the common contract of notifications and extensions,
-and the registry numbers, widths and time conditions they use. Adopting common parts and the functions of individual OEPs stay within the scope of each interface.
-
-No new mandatory operation, mandatory declaration or state table is added to this scope; functions are defined in optional interfaces.
-A proposal that changes an existing meaning, width, number, mandatoriness, resending or resource lifetime updates the provisional basis by showing a contradiction or a counterexample where independent implementations cannot work, together with a boundary check.
-Clarifying the wording and optional additions that keep the existing contracts are allowed. Each implementation states the Git commit after the update.
-
-Provisional fixing is not the official freeze that carries a §6 tag, and not a conformance certification of implementations.
-Compatibility between revision 1 implementations before the official freeze is still checked by commit / tag. After the official freeze, the revision and release rules of §3 to §7 apply.
+**Language of the documents**: every Japanese document (`.ja.md`) has an English document (`.md`) with the same name without `.ja`, and the two are
+maintained together (a change to one is made to the other in the same change). From `v1.0.0` English is normative and Japanese is the translation.
+Before `v1.0.0` the Japanese text is authoritative, and each English document says so at its top.
 
 ## 3. What the freeze stops
 
@@ -99,8 +99,6 @@ A probe that raises an interface revision should, where it can, keep offering th
   - MINOR increases with the additions of §4, a new interface or a new interface revision, and additions to the registry.
   - PATCH increases with errata that do not change behaviour: wording, translation, guides, records, tools.
 - **The first tag is `v1.0.0`**; it is both the official release and the freeze. No tag is made before it.
-- **Before the freeze, revision 1 alone does not determine one shape**: breaking changes go in without raising the revision (§2), so two implementations made from different commits
-  may both say revision 1 and still not work together. So an implementation before the freeze states the specification commit it implements.
 - A tag is put only on a commit where `python3 tools/oepgen1.py --check` and `python3 tools/oepvectors1.py --check` pass and `cd tests && uv run pytest`
   passes.
 - The root **CHANGELOG.md** lists the changes of each release (date, tag, commit), and changes up to the next tag are collected in the "Unreleased" section. Every change to normative text or

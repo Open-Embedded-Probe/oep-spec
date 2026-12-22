@@ -29,4 +29,4 @@ This directory holds the normative text for the protocol as a whole, the common 
 | Decide which repository holds information | [Responsibilities between repositories](repository-boundaries.md) |
 | Review the specification | [Review guide](review-guide.md) |
 
-The start of each document shows whether it is normative or a guide. Changes follow the [contribution procedure](../CONTRIBUTING.md), and until the freeze the Japanese version is maintained as authoritative.
+The start of each document shows whether it is normative or a guide. Changes follow the [contribution procedure](../CONTRIBUTING.md).

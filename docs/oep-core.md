@@ -160,8 +160,8 @@ tag(u8) | len(u16) | value(len byte)
 | resource number | u32 (1 to 0xFFFFFFFF, 0 not assigned), one space per probe (§9) |
 
 Unassigned means a number whose meaning is not defined yet. The range only for common operations can be assigned only by its owner.
-Invalid numbers (role / op / TLV 0) are structurally never used. Numbers retired after the freeze are recorded as retired and not reused.
-Numbers removed before the freeze MAY be rearranged and reused. Individual numbers are not reserved by guessing future uses.
+Invalid numbers (role / op / TLV 0) are structurally never used. Retired numbers are recorded as retired and not reused (except numbers removed in the
+intermediate versions before `v1.0.0`, [versions and stability](versioning.md) §2). Individual numbers are not reserved by guessing future uses.
 
 **How numbers are assigned** (the core and every interface):
 
@@ -169,8 +169,8 @@ Numbers removed before the freeze MAY be rearranged and reused. Individual numbe
    identify things by name (named extension TLVs, §2.2; name lists, §7.7; their own interfaces, §12). So there is no number range for others.
 2. Ranges carry meaning only (a) when several owners assign in one space (the core / common parts and interfaces; the ranges in the table above), and
    (b) when the reader decides from the number how to handle unknown values (bit 7 of a tag).
-3. Otherwise numbers are assigned consecutively in order of definition from the start of the owner's range. Before the freeze no gaps are made (exception: reject reason 0x05 stays empty;
-   the core's numbers do not move under the provisional fixing ([versions and stability](versioning.md) §2.1), so later numbers are not shifted down).
+3. Otherwise numbers are assigned consecutively in order of definition from the start of the owner's range. No gaps are made besides retired numbers (exception: reject reason 0x05 stays empty;
+   later numbers are not shifted down).
 4. Values that several interfaces use with the same meaning (TLVs of the same family, roles, enums) are defined in one place as the family's shared space,
    and each interface uses part of it with the same numbers. The part may have gaps.
 5. Values decided by an outside specification (the values of a protocol's answers, bit positions) are used as they are. Sets of bits are expressed by bit position.
@@ -792,7 +792,7 @@ The OEP plan scheme is not uniformly required of third-party extensions.
 
 ### 12.1 How OEP grows
 
-After the freeze, OEP grows only by these:
+After the freeze (`v1.0.0`), OEP grows only by these:
 
 1. **New TLVs**: in requests, answers, events, data and describe. New standard names in name lists (§7.7).
 2. **New optional ops** (declared in ops, §1.2) or **new event kinds**.

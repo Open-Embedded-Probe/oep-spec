@@ -76,7 +76,7 @@ Record in the results the SPEC commit/tag, the probe firmware, the capabilities 
 ## When extending
 
 Optional TLVs/ops/events that keep the existing shapes and behaviour can be added to the same revision. Optional ops are declared in ops, and capabilities other than ops in that describe.
-Changes that break existing contracts, such as making things mandatory, fixed shapes, state transitions and resource lifetimes, raise the revision after the freeze.
+Changes that break existing contracts, such as making things mandatory, fixed shapes, state transitions and resource lifetimes, raise the revision.
 A function with a different meaning is defined under a different name. Do not add your own numbers (op, tag, enum values) to an interface of another owner.
 To add information to an interface of another owner, use the places identified by name (core §2.5, §12 rule 7):
 

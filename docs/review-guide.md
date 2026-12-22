@@ -15,8 +15,8 @@ The normative text is complete with these three:
 Guides, generated files, test vectors and the implementations support and check the normative text, but add no rules. Repository responsibilities follow [responsibilities between repositories](repository-boundaries.md).
 
 A specification review proceeds in this order: the core; the interface common contract that applies to all extensions, and the optional common parts; the contracts specific to the standard OEP interfaces.
-After the specification decisions are settled, review the checks based on those clauses, and reflect them in the implementations. Problems found in implementations go back into the specification before the official freeze.
-Completion of the specification review, completion of the checks, conformance of implementations and the official freeze are decided separately. For the scope and check conditions of the 3 stages, see [conformance checks](conformance.md).
+After the specification decisions are settled, review the checks based on those clauses, and reflect them in the implementations. Problems found in implementations go back into the specification before a release.
+Completion of the specification review, completion of the checks, conformance of implementations and the release of the specification are decided separately. For the scope and check conditions of the 3 stages, see [conformance checks](conformance.md).
 
 For the format of definitions when applying this to your own functions, and examples that start from a small function, see the [extension development guide](extension-development-guide.md).
 
@@ -48,13 +48,13 @@ Passing machine checks does not guarantee semantic completeness. For a changed i
 
 Adopted findings are reflected directly in the normative text, registry, vectors and conformance requirements. If the reason for adoption is needed for future compatibility decisions, keep it briefly right after the rule or in [versions and stability](versioning.md). Review reply tables and dated proposals are not added.
 
-## Deciding the freeze
+## Deciding a release
 
-The last check before the freeze is narrowed to the changed contracts and the common rules those contracts depend on.
+The last check before a release is narrowed to the changed contracts and the common rules those contracts depend on.
 
 - Even when stopping, failure, resending and resource release combine, are the answer and the next state unique? Are unsent notifications and partial external effects never mistaken for success?
 - For the minimal configuration and for representative configurations that adopt optional functions, can it be implemented with finite retained amounts and processing time? Check the frame limit of declarations and the result limit at execution separately. Implementing optional functions that are not adopted is not required.
 - Fix the commits of the specification, registry and vectors to be frozen, and can the remaining specification decisions, the checked scope and the scope not yet checked on the implementation side be told apart? The language switch and the tag follow [versions and stability](versioning.md).
 
 Self-consistency of the vectors alone does not prove implementability or interoperability. Use implementation reviews and execution results of representative configurations as separate evidence, and state the test scope for matters that can only be known on hardware.
-If no new contradictions or concrete implementation problems appear, repeating comparisons of unadopted alternatives or across-the-board feature cuts is not made a condition of the freeze.
+If no new contradictions or concrete implementation problems appear, repeating comparisons of unadopted alternatives or across-the-board feature cuts is not made a condition of a release.

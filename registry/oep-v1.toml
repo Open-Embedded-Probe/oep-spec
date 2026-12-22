@@ -1,5 +1,5 @@
-# OEP v1 registry: every number on the wire, in one place (v1, before the freeze: values may still change until then).
-# The spec text is docs/oep-core.ja.md and docs/oep-transports.ja.md (the core) and interfaces/*.ja.md (the interfaces whose names begin with oep.). tools/oepgen1.py generates
+# OEP v1 registry: every number on the wire, in one place (v1, frozen at the tag v1.0.0: docs/versioning).
+# The spec text is docs/oep-core and docs/oep-transports (the core) and interfaces/ (the interfaces whose names begin with oep.). tools/oepgen1.py generates
 # the C++ header, the C header and the Python and JS modules from this file; `oepgen1.py --check` fails when the committed outputs drift.
 # Numbers only: payload layouts stay in the spec tables. TLV tags live in the context of one (interface, op) or one
 # declaration or notification; response reason and event kind may also define distinct contexts (core §2.2).
@@ -12,7 +12,7 @@
 # Per interface: `retired.<enum or "op">` = ranges [[lo, hi]] no value may use; `status` / `reject_reasons` = the
 # interface's own values (0x40-0x7F). Common describe tags ([describe_common]) are not repeated in an interface.
 # TLV tags are written as their number, the low 7 bits (core §2.2); a request sets bit 7 itself when it sends one critical.
-# Before freeze, removed numbers may be reused. After freeze, removed allocations are retired and never reused.
+# From v1.0.0 on, removed allocations are retired and never reused.
 # A tag appears once unless its comment says `repeats`; a reader that meets a non-repeating tag twice uses the first (core §2.3).
 #
 # Table kinds. The registry uses these and no others; a generator written from this list reads the whole file.

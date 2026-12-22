@@ -4,7 +4,7 @@
 
 ## Where to change
 
-The authoritative OEP specification is the normative documents (`docs/oep-core.ja.md`, `docs/oep-transports.ja.md`, `interfaces/*.ja.md`) and `registry/oep-v1.toml`. The Japanese and English documents are changed together in the same change (until the freeze the Japanese text is authoritative, [versioning](docs/versioning.md) §2). When an implementation's behaviour is adopted as specification, it is written into this repository's normative documents first.
+The authoritative OEP specification is the normative documents (`docs/oep-core`, `docs/oep-transports`, `docs/oep-settings-file`, `interfaces/`) and `registry/oep-v1.toml`. The Japanese and English documents are changed together in the same change (which language is normative: [versioning](docs/versioning.md) §2). When an implementation's behaviour is adopted as specification, it is written into this repository's normative documents first.
 
 What belongs in this repository and what belongs in the implementations follows [repository boundaries](docs/repository-boundaries.md). Dated proposals, meeting notes, review answers and copies of older specifications are not added. An adopted conclusion goes straight into the normative documents or the guides, with only the reason it needs kept next to it. Rejected ideas and the order of discussion stay in the Git history or in issues.
 
@@ -30,8 +30,8 @@ When a rule the vectors cover changes, update them with `python3 tools/oepvector
 
 A third-party interface uses a reverse-DNS name (for example `io.github.owner.name`) and needs no registration in this registry. Only what uses the `oep.` namespace is reviewed in this repository.
 
-## After the freeze
+## Compatibility
 
-Compatibility and revisions after the freeze follow [versioning](docs/versioning.md). English is normative and Japanese the translation, both updated in the same change.
+Compatibility and revisions after the freeze (`v1.0.0`) follow [versioning](docs/versioning.md).
 
 Contributions are made under the [MIT License](LICENSE).

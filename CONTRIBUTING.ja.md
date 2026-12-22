@@ -4,7 +4,7 @@
 
 ## 変更する場所
 
-OEP の仕様の正は、規範文書（`docs/oep-core.ja.md`、`docs/oep-transports.ja.md`、`interfaces/*.ja.md`）と `registry/oep-v1.toml` である。日本語と英語の文書は同じ変更で両方を直す（凍結までは日本語が正、[版と安定性](docs/versioning.ja.md) §2）。実装の挙動を仕様として採用する場合も、先にこのリポジトリの規範文書へ書く。
+OEP の仕様の正は、規範文書（`docs/oep-core`、`docs/oep-transports`、`docs/oep-settings-file`、`interfaces/`）と `registry/oep-v1.toml` である。日本語と英語の文書は同じ変更で両方を直す（どちらの言語が規範かは [版と安定性](docs/versioning.ja.md) §2）。実装の挙動を仕様として採用する場合も、先にこのリポジトリの規範文書へ書く。
 
 このリポジトリに置く情報と実装側に置く情報は [リポジトリ間の責務](docs/repository-boundaries.ja.md) に従う。日付付きの提案、会議録、レビュー回答、旧仕様の写しは追加しない。採用した結論は規範またはガイドへ直接反映し、必要な理由だけをその近くに残す。不採用案と検討の順序は Git 履歴または issue で扱う。
 
@@ -30,8 +30,8 @@ cd tests && uv run pytest
 
 第三者のインターフェースは逆 DNS 名（例 `io.github.owner.name`）を使い、この registry への登録を必要としない。`oep.` 名前空間を使うものだけが、このリポジトリのレビュー対象である。
 
-## 凍結後
+## 互換性
 
-凍結後の互換性と revision の規則は [版と安定性](docs/versioning.ja.md) に従う。英語を規範、日本語を対訳として同じ変更で更新する。
+凍結（`v1.0.0`）の後の互換性と revision の規則は [版と安定性](docs/versioning.ja.md) に従う。
 
 貢献は [MIT License](LICENSE) のもとで行う。
