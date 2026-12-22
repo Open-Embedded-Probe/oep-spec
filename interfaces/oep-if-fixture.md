@@ -2,7 +2,7 @@
 
 [日本語](oep-if-fixture.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
-Status: **normative** (v1). For the policy on versions, language and compatibility, see [Versions and stability](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md), and the common parts are in [Common parts](oep-if-common.md) (§1 positioned
+Status: **normative** (v1). For versions, language and how the specification changes, see [Versions and changes](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md), and the common parts are in [Common parts](oep-if-common.md) (§1 positioned
 stream). The only definition of the numbers is `registry/oep-v1.toml`. Capture is in [Capture](oep-if-capture.md).
 
 ## 0. Interfaces and common rules

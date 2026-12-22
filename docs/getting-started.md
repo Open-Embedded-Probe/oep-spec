@@ -212,4 +212,4 @@ Then, following [conformance](conformance.md) §4, check with the test vectors, 
 - [Host development guide](host-development-guide.md), [probe development guide](probe-development-guide.md): practice and traps.
 - [Glossary](glossary.md): every term the specification defines.
 - [Safety and security](security.md): what to watch for before shipping.
-- [Versions and stability](versioning.md): what does not change after the release of OEP v1.
+- [Versions and changes](versioning.md): how a version of the specification is named, and the rules for changing it.

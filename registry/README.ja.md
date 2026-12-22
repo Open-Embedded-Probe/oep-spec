@@ -11,4 +11,4 @@ python3 tools/oepgen1.py
 python3 tools/oepgen1.py --check
 ```
 
-生成した定数は [generated/oep-v1/](../generated/oep-v1/README.ja.md) に置く。wire ベクタに影響する変更では [ベクタ](../tests/vectors/README.ja.md) も更新し、[自動検査](../tests/README.ja.md) を実行する。番号の割り当てと互換性の判断は [貢献手順](../CONTRIBUTING.ja.md) と [版と安定性](../docs/versioning.ja.md) に従う。
+生成した定数は [generated/oep-v1/](../generated/oep-v1/README.ja.md) に置く。wire ベクタに影響する変更では [ベクタ](../tests/vectors/README.ja.md) も更新し、[自動検査](../tests/README.ja.md) を実行する。番号の割り当てと互換性の判断は [貢献手順](../CONTRIBUTING.ja.md) と [版と変更](../docs/versioning.ja.md) に従う。

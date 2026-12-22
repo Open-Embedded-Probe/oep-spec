@@ -13,4 +13,4 @@ python3 tools/oepgen1.py
 python3 tools/oepgen1.py --check
 ```
 
-The generated constants are in [generated/oep-v1/](../generated/oep-v1/README.md). For a change that affects the wire vectors, also update the [vectors](../tests/vectors/README.md) and run the [automated checks](../tests/README.md). Number assignment and compatibility decisions follow [Contributing](../CONTRIBUTING.md) and [Versions and stability](../docs/versioning.md).
+The generated constants are in [generated/oep-v1/](../generated/oep-v1/README.md). For a change that affects the wire vectors, also update the [vectors](../tests/vectors/README.md) and run the [automated checks](../tests/README.md). Number assignment and compatibility decisions follow [Contributing](../CONTRIBUTING.md) and [Versions and changes](../docs/versioning.md).

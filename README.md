@@ -6,12 +6,12 @@ Open Embedded Probe (OEP) is a protocol by which embedded-development probes (de
 
 ## Status and language
 
-OEP v1 is released with version 1.0.0 of `oep-client-python`, which holds the conformance tests. Commits before it are intermediate versions, where
-incompatible changes go in without changing the revision. This repository has neither version numbers nor tags; an implementation states the Git
-commit of the specification it follows.
+OEP v1 is released with version 1.0.0 of `oep-client-python`, which holds the conformance tests. The specification keeps changing, and
+compatibility is not guaranteed. Before 1.0.0 incompatible changes go in without changing the revision. This repository has neither version numbers
+nor tags; an implementation states the Git commit of the specification it follows.
 
-The Japanese documents (`.ja.md`) and the English ones (`.md`) are maintained together. From the release of OEP v1 English is normative and Japanese is the
-translation; before it the Japanese text is authoritative ([versions and stability](docs/versioning.md) §2).
+The Japanese documents (`.ja.md`) and the English ones (`.md`) are maintained together. From 1.0.0 on English is normative and Japanese is the
+translation; before it the Japanese text is authoritative ([versions and changes](docs/versioning.md) §2).
 
 ## Sources of truth of the specification
 
@@ -28,7 +28,7 @@ The registry is the only definition of the numbers on the wire. Where a document
 3. [OEP core](docs/oep-core.md), [transport](docs/oep-transports.md), and the [interfaces](interfaces/README.md) you need
 4. [Conformance requirements](docs/conformance.md)
 
-When implementing, also see the [host development guide](docs/host-development-guide.md) or the [probe development guide](docs/probe-development-guide.md). Terms, security and the compatibility policy are collected in the [glossary](docs/glossary.md), [safety and security](docs/security.md) and [versions and stability](docs/versioning.md). The entry point for reviews is the [review guide](docs/review-guide.md).
+When implementing, also see the [host development guide](docs/host-development-guide.md) or the [probe development guide](docs/probe-development-guide.md). Terms, security and the compatibility policy are collected in the [glossary](docs/glossary.md), [safety and security](docs/security.md) and [versions and changes](docs/versioning.md). The entry point for reviews is the [review guide](docs/review-guide.md).
 
 ## Directory layout
 

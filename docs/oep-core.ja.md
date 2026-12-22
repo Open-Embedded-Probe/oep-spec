@@ -1,6 +1,6 @@
 # Open Embedded Probe — プロトコル本体（OEP core）v1
 
-状態: **規範**（v1）。版、言語、互換性の方針は[版と安定性](versioning.ja.md)を参照。この文書は OEP のプロトコル本体だけを定める。インターフェースは
+状態: **規範**（v1）。版、言語、変更の扱いは[版と変更](versioning.ja.md)を参照。この文書は OEP のプロトコル本体だけを定める。インターフェースは
 それぞれの文書が定める（名前が `oep.` で始まるものの一覧は [インターフェース](../interfaces/README.ja.md)）。この文書はそれだけで完結する: 読む人が規則の
 理由を必要とする所では、理由を規則と一緒に書く。ガイド（§14）は実務を足すもので、規則は足さない。この文書と、規範ではない文書が食い違えば、この文書が正しい。
 
@@ -159,8 +159,8 @@ tag(u8) | len(u16) | value(len byte)
 | 資源の番号 | u32（1〜0xFFFFFFFF、0 は割り当てない）、probe で 1 つの空間（§9） |
 
 未割当は、まだ意味を定めていない番号。共通操作専用の範囲は、その所有者だけが割り当てられる。
-無効な番号（role / op / TLV の 0）は構造上使わない。廃止した番号は retired として記録し、再利用しない（正式リリースより前の途中の版で
-削除した番号は別。[版と安定性](versioning.ja.md) §2）。将来の用途を推測して個別の番号を予約しない。
+無効な番号（role / op / TLV の 0）は構造上使わない。廃止した番号は retired として記録し、同じ revision の中では
+再利用しない（1.0.0 より前に削除した番号は別。[版と変更](versioning.ja.md) §2）。将来の用途を推測して個別の番号を予約しない。
 
 **番号の振り方**（本体とすべてのインターフェース）:
 
@@ -791,7 +791,7 @@ OEP の[共通部品](../interfaces/oep-if-common.ja.md)は、採用したとき
 
 ### 12.1 伸び方
 
-正式リリース（[版と安定性](versioning.ja.md) §2）の後、OEP はこれらだけで伸ばす:
+OEP は次の形で伸ばす（版と互換性の扱いは[版と変更](versioning.ja.md) §2）。1〜3 は既存の契約を崩さない:
 
 1. **新しい TLV**: 要求、応答、出来事、データ、describe の中に。名前の並び（§7.7）の新しい標準の名前。
 2. **新しい任意の op**（ops で宣言する、§1.2）か**新しい出来事の kind**。
@@ -1023,4 +1023,4 @@ OEP の[共通部品](../interfaces/oep-if-common.ja.md)は、採用したとき
 - [はじめに](getting-started.ja.md): いちばん小さい probe と host を、byte つきで。
 - [host 開発ガイド](host-development-guide.ja.md)、[probe 開発ガイド](probe-development-guide.ja.md): 実装の実務。
 - [適合](conformance.ja.md): probe と host のチェックリスト。
-- [安全とセキュリティ](security.ja.md)、[用語集](glossary.ja.md)、[版と安定性](versioning.ja.md)。
+- [安全とセキュリティ](security.ja.md)、[用語集](glossary.ja.md)、[版と変更](versioning.ja.md)。

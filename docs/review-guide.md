@@ -46,7 +46,7 @@ Passing machine checks does not guarantee semantic completeness. For a changed i
 
 ## Reflecting review results
 
-Adopted findings are reflected directly in the normative text, registry, vectors and conformance requirements. If the reason for adoption is needed for future compatibility decisions, keep it briefly right after the rule or in [versions and stability](versioning.md). Review reply tables and dated proposals are not added.
+Adopted findings are reflected directly in the normative text, registry, vectors and conformance requirements. If the reason for adoption is needed for future compatibility decisions, keep it briefly right after the rule or in [versions and changes](versioning.md). Review reply tables and dated proposals are not added.
 
 ## Deciding a release
 
@@ -54,7 +54,7 @@ The last check before a release is narrowed to the changed contracts and the com
 
 - Even when stopping, failure, resending and resource release combine, are the answer and the next state unique? Are unsent notifications and partial external effects never mistaken for success?
 - For the minimal configuration and for representative configurations that adopt optional functions, can it be implemented with finite retained amounts and processing time? Check the frame limit of declarations and the result limit at execution separately. Implementing optional functions that are not adopted is not required.
-- Fix the commits of the specification, registry and vectors to be released, and can the remaining specification decisions, the checked scope and the scope not yet checked on the implementation side be told apart? The release of OEP v1 and the conformance tests follow [versions and stability](versioning.md) §2 and §6.
+- Fix the commits of the specification, registry and vectors to be released, and can the remaining specification decisions, the checked scope and the scope not yet checked on the implementation side be told apart? Versions and the conformance tests follow [versions and changes](versioning.md) §2 and §6.
 
 Self-consistency of the vectors alone does not prove implementability or interoperability. Use implementation reviews and execution results of representative configurations as separate evidence, and state the test scope for matters that can only be known on hardware.
 If no new contradictions or concrete implementation problems appear, repeating comparisons of unadopted alternatives or across-the-board feature cuts is not made a condition of a release.

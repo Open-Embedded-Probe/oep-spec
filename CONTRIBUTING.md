@@ -32,6 +32,6 @@ A third-party interface uses a reverse-DNS name (for example `io.github.owner.na
 
 ## Compatibility
 
-Compatibility and revisions after the release of OEP v1 follow [versioning](docs/versioning.md).
+Compatibility is not guaranteed. Changes that break it, and revisions, follow [versioning](docs/versioning.md).
 
 Contributions are made under the [MIT License](LICENSE).

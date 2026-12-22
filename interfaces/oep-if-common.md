@@ -2,7 +2,7 @@
 
 [日本語](oep-if-common.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
-Status: **normative** (v1). For the policy on versions, language and compatibility, see [Versions and stability](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md). This document defines parts that several interfaces whose names start with `oep.` use in the same form.
+Status: **normative** (v1). For versions, language and how the specification changes, see [Versions and changes](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md). This document defines parts that several interfaces whose names start with `oep.` use in the same form.
 The parts are not the core. A part applies to an interface only when the document of that interface says it uses the part
 (any interface can use the same parts by saying so in its document). The only definition of the numbers is `registry/oep-v1.toml`.
 

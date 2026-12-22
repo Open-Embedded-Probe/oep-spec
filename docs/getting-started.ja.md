@@ -210,4 +210,4 @@ confirm、list、describe にしか答えない probe は、まだ OEP の probe
 - [host 開発ガイド](host-development-guide.ja.md)、[probe 開発ガイド](probe-development-guide.ja.md): 実務と罠。
 - [用語集](glossary.ja.md): 仕様が定めるすべての用語。
 - [安全とセキュリティ](security.ja.md): 出荷の前に気をつけること。
-- [版と安定性](versioning.ja.md): 正式リリースの後に何が変わらないか。
+- [版と変更](versioning.ja.md): 仕様の版の指し方と、変えるときの決まり。

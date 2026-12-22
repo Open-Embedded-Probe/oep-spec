@@ -4,7 +4,7 @@
 
 Status: **guide** (not normative). It adds no rules. Each line points at the normative document that holds the rule, and where this document and the normative document disagree, the normative document is
 right. It answers one question: what probes and hosts do to conform to OEP v1, and how implementers check it.
-The conformance clause itself is [core](oep-core.md) §1.2; the tests that are the criterion of conformance are in [versions and stability](versioning.md) §6.
+The conformance clause itself is [core](oep-core.md) §1.2; the tests that are the criterion of conformance are in [versions and changes](versioning.md) §6.
 
 ## 3 stages of conformance checks
 

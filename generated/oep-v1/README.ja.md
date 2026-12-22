@@ -20,4 +20,4 @@ python3 tools/oepgen1.py
 python3 tools/oepgen1.py --check
 ```
 
-生成コードは直接編集しない。埋め込まれた registry hash は、元の TOML と一致するかを確認する値であり、wire 互換性の保証ではない。互換性は [版と安定性](../../docs/versioning.ja.md) に従って判断する。
+生成コードは直接編集しない。埋め込まれた registry hash は、元の TOML と一致するかを確認する値であり、wire 互換性の保証ではない。互換性は [版と変更](../../docs/versioning.ja.md) に従って判断する。

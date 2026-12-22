@@ -2,7 +2,7 @@
 
 [日本語](oep-transports.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
-Status: **normative** (v1). For the policy on versions, language and compatibility, see [versions and stability](versioning.md).
+Status: **normative** (v1). For versions, language and how the specification changes, see [versions and changes](versioning.md).
 This document defines how OEP messages are carried: transports and their frames, how a host finds and opens a probe's ports (how USB is recognized, how TCP probes are found, the probing rule, how ports are chosen),
 several transports of one probe, OEP-only serial ports, resync of length-prefixed frames, the transfer time the host's wait counts, and network settings.
 Messages, sessions and the rest are defined by [OEP core](oep-core.md). This document belongs to the core layer, and core conformance (core §1.2) and the protocol

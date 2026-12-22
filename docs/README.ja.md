@@ -23,7 +23,7 @@
 | 安全性と接続先の信頼を扱う | [安全とセキュリティ](security.ja.md) |
 | 認証と権限の全体設計を検討する（案） | [認証と権限](authentication.ja.md) |
 | USB デバイスを識別する | [USB の識別](usb-identity.ja.md) |
-| revision と互換性を確認する | [版と安定性](versioning.ja.md) |
+| revision と互換性を確認する | [版と変更](versioning.ja.md) |
 | 情報を置くリポジトリを決める | [リポジトリ間の責務](repository-boundaries.ja.md) |
 | 仕様をレビューする | [レビューガイド](review-guide.ja.md) |
 

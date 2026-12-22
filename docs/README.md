@@ -25,7 +25,7 @@ This directory holds the normative text for the protocol as a whole, the common 
 | Handle safety and trust in the connected party | [Safety and security](security.md) |
 | Consider the overall design of authentication and authorization (draft) | [Authentication and authorization](authentication.md) |
 | Identify USB devices | [USB identity](usb-identity.md) |
-| Check revisions and compatibility | [Versions and stability](versioning.md) |
+| Check revisions and compatibility | [Versions and changes](versioning.md) |
 | Decide which repository holds information | [Responsibilities between repositories](repository-boundaries.md) |
 | Review the specification | [Review guide](review-guide.md) |
 

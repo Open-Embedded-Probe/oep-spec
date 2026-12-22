@@ -6,11 +6,11 @@ Open Embedded Probe（OEP）は、組み込み開発用の probe（デバッガ�
 
 ## 状態と言語
 
-OEP v1 は、適合の試験を持つ `oep-client-python` の 1.0.0 で正式リリースとする。それより前の commit は途中の版で、revision を変えずに非互換な
-変更が入る。このリポジトリには版の番号もタグも付けない。実装は、対応する仕様の Git commit を明記する。
+OEP v1 は、適合の試験を持つ `oep-client-python` の 1.0.0 が最初の正式な版になる。仕様は変わっていき、互換性は保証しない。
+1.0.0 より前は、revision を変えずに非互換な変更が入る。このリポジトリには版の番号もタグも付けない。実装は、対応する仕様の Git commit を明記する。
 
-日本語の文書（`.ja.md`）と英語の文書（`.md`）を同時に保守する。正式リリースからは英語が規範、日本語が対訳で、それより前は日本語が正である
-（[版と安定性](docs/versioning.ja.md) §2）。
+日本語の文書（`.ja.md`）と英語の文書（`.md`）を同時に保守する。1.0.0 からは英語が規範、日本語が対訳で、それより前は日本語が正である
+（[版と変更](docs/versioning.ja.md) §2）。
 
 ## 仕様の正
 
@@ -27,7 +27,7 @@ wire 上の数値は registry が唯一の定義である。文書と registry �
 3. [OEP core](docs/oep-core.ja.md)、[transport](docs/oep-transports.ja.md)、必要な[インターフェース](interfaces/README.ja.md)
 4. [適合要件](docs/conformance.ja.md)
 
-実装時は [host 開発ガイド](docs/host-development-guide.ja.md) または [probe 開発ガイド](docs/probe-development-guide.ja.md) も参照する。用語、セキュリティ、互換性の方針はそれぞれ [用語集](docs/glossary.ja.md)、[安全とセキュリティ](docs/security.ja.md)、[版と安定性](docs/versioning.ja.md) にまとめた。レビューの入口は [レビューガイド](docs/review-guide.ja.md) である。
+実装時は [host 開発ガイド](docs/host-development-guide.ja.md) または [probe 開発ガイド](docs/probe-development-guide.ja.md) も参照する。用語、セキュリティ、互換性の方針はそれぞれ [用語集](docs/glossary.ja.md)、[安全とセキュリティ](docs/security.ja.md)、[版と変更](docs/versioning.ja.md) にまとめた。レビューの入口は [レビューガイド](docs/review-guide.ja.md) である。
 
 ## ディレクトリ構成
 

@@ -2,7 +2,7 @@
 
 [日本語](oep-if-memo.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
-Status: **normative** (v1). For the policy on versions, language and compatibility, see [Versions and stability](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md). The only definition of the numbers is `registry/oep-v1.toml`.
+Status: **normative** (v1). For versions, language and how the specification changes, see [Versions and changes](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md). The only definition of the numbers is `registry/oep-v1.toml`.
 
 | Name | revision | Role | Target family |
 |---|---:|---|---|
