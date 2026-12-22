@@ -1,6 +1,6 @@
 # USB identity (how OEP probes are recognized)
 
-[日本語](usb-identity.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](usb-identity.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative; the normative text is transports §3 and core §7.5). The project's USB VID:PID is `1209:4F45`
 (VID 0x1209, PID 0x4F45; registry `usb`), and **a host recognizes OEP probes automatically by that alone**. iProduct and the interface

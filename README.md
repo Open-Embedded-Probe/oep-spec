@@ -1,16 +1,16 @@
 # Open Embedded Probe Specification
 
-[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](README.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Open Embedded Probe (OEP) is a protocol by which embedded-development probes (debuggers, logic analyzers, fixtures) offer their functions with a common meaning, so that different probes and hosts can be used in combination. The host holds the target-specific knowledge.
 
 ## Status and language
 
-OEP v1 freezes with release 1.0.0 of `oep-client-python`, which holds the conformance tests. Commits before it are intermediate versions, where
+OEP v1 is released with version 1.0.0 of `oep-client-python`, which holds the conformance tests. Commits before it are intermediate versions, where
 incompatible changes go in without changing the revision. This repository has neither version numbers nor tags; an implementation states the Git
 commit of the specification it follows.
 
-The Japanese documents (`.ja.md`) and the English ones (`.md`) are maintained together. From the freeze English is normative and Japanese is the
+The Japanese documents (`.ja.md`) and the English ones (`.md`) are maintained together. From the release of OEP v1 English is normative and Japanese is the
 translation; before it the Japanese text is authoritative ([versions and stability](docs/versioning.md) §2).
 
 ## Sources of truth of the specification

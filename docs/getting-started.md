@@ -1,6 +1,6 @@
 # Getting started with OEP v1: the first probe and the first host
 
-[日本語](getting-started.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](getting-started.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). It adds no rules. Every step points at the normative text, and where this guide and the normative text disagree, the normative text is right.
 
@@ -212,4 +212,4 @@ Then, following [conformance](conformance.md) §4, check with the test vectors, 
 - [Host development guide](host-development-guide.md), [probe development guide](probe-development-guide.md): practice and traps.
 - [Glossary](glossary.md): every term the specification defines.
 - [Safety and security](security.md): what to watch for before shipping.
-- [Versions and stability](versioning.md): what does not change after the freeze.
+- [Versions and stability](versioning.md): what does not change after the release of OEP v1.

@@ -1,8 +1,8 @@
 # Open Embedded Probe — settings file v1
 
-[日本語](oep-settings-file.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](oep-settings-file.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
-Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [versions and stability](versioning.md).
+Status: **normative** (v1). For the policy on versions, language and compatibility, see [versions and stability](versioning.md).
 This document defines the shape of the file, and the procedure, by which a host exports a probe's settings ([OEP core](oep-core.md) §13) and memo area ([oep.probe.memo](../interfaces/oep-if-memo.md)),
 and imports them again into the same probe or another probe.
 It does not define the format of the save inside the probe (core §13.7). The purpose is that files written by different hosts, such as a browser and a CLI, can be read by each other.

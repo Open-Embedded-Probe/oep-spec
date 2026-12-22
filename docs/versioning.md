@@ -1,6 +1,6 @@
 # OEP versions and stability
 
-[日本語](versioning.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](versioning.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). It collects the promises about what does not change. The rules themselves are in [OEP core](oep-core.md) (core §2.3, §2.5, §2.8, §7.1, §12) and at the head of the core and of `registry/oep-v1.toml`;
 where this page disagrees with them, they are right.
@@ -17,12 +17,12 @@ where this page disagrees with them, they are right.
 | **REGISTRY_HASH** | The generated files | When any byte of the registry changes. It only shows whether the generated code matches the registry and says nothing about compatibility on the wire |
 | **Text of the specification** | The commit of this repository (§6) | When normative text or the registry changes |
 
-## 2. The freeze
+## 2. The release of OEP v1
 
-OEP v1 freezes with release 1.0.0 of `oep-client-python`, which holds the conformance tests. The rules of §3 to §7 apply from the commit of the
+OEP v1 is released with version 1.0.0 of `oep-client-python`, which holds the conformance tests. The compatibility promises of §3 to §7 apply from the commit of the
 specification that release follows (`tests/vectors/SPEC_COMMIT`) on.
 
-Commits before it are intermediate versions, not yet settled.
+Commits before it are intermediate versions.
 
 - Breaking changes go in **without raising any revision**. Revision 1 alone cannot decide compatibility: two implementations made from
   different commits may both say revision 1 and still not work together. So an implementation of an intermediate version states its commit.
@@ -34,23 +34,23 @@ Commits before it are intermediate versions, not yet settled.
   contradiction is shown, or a counterexample where independent implementations cannot work.
 
 **Language of the documents**: every Japanese document (`.ja.md`) has an English document (`.md`) with the same name without `.ja`, and the two are
-maintained together (a change to one is made to the other in the same change). From the freeze English is normative and Japanese is the translation.
-Before the freeze the Japanese text is authoritative, and each English document says so at its top.
+maintained together (a change to one is made to the other in the same change). From the release of OEP v1 English is normative and Japanese is the translation.
+Before it the Japanese text is authoritative, and each English document says so at its top.
 
-## 3. What the freeze stops
+## 3. What does not change after the release
 
-After the freeze, the following change only by raising a revision:
+After the release, the following change only by raising a revision:
 
 - The shape of frames: COBS + CRC-16, `length(u16)`, the HID report, the order and length of the header, the 64 bytes before confirm (core §3);
 - The shape of messages: the fixed parts of request / answer / event / data, the shape of TLVs and the critical rule, the reject reasons, outcome, the order of refusal (core §2, §4);
 - The payloads of interfaces whose names begin with `oep.`: the op tables, fixed parts, TLV tags, events, status, resource lifetimes (`interfaces/oep-if-*.md`);
 - **Every number in `registry/oep-v1.toml`**: op, tag, reason, status, enum, `timing`, `limits`, `usb`, interface names and revisions,
-  retirements (a value removed after the freeze stays as retired and is not used for another meaning). The reference firmware's values (max_op_ms, wire times and counts) are outside the specification;
+  retirements (a value removed after the release stays as retired and is not used for another meaning). The reference firmware's values (max_op_ms, wire times and counts) are outside the specification;
 - The normative text of the core, of the `oep-if-*` documents and of dmseq.
 
 An interface change that breaks an existing contract raises the interface revision; a change to the shape of the core or to behaviour that breaks an existing contract raises the protocol revision (core §2.8). Changing something from optional to mandatory is also a breaking change and is not treated as a mere functional addition.
 
-Free even after the freeze: the guides and the reference numbers in them, tests before a release, the behaviour of the virtual bench where the specification leaves the choice to the probe,
+Free even after the release: the guides and the reference numbers in them, tests before an implementation's release, the behaviour of the virtual bench where the specification leaves the choice to the probe,
 and each implementation's policy and declared values.
 
 ### 3.1 What is fixed on purpose, and why
@@ -68,7 +68,7 @@ This shows the boundaries that keep the existing contracts, and where to extend.
 
 ## 4. What can be added without changing a revision
 
-After the freeze, these are the only ways OEP grows (core §12.1). Adding them changes no revision. Hosts and probes that do not know them keep working (core §2.8):
+After the release, these are the only ways OEP grows (core §12.1). Adding them changes no revision. Hosts and probes that do not know them keep working (core §2.8):
 
 | Way | Rule |
 |---|---|
@@ -88,9 +88,9 @@ A probe that raises an interface revision should, where it can, keep offering th
 
 ## 5. Promises of the registry
 
-- After the freeze, **keys are not renamed and not removed**. New keys are added (head of the registry). The generated identifiers are made from the keys,
+- After the release, **keys are not renamed and not removed**. New keys are added (head of the registry). The generated identifiers are made from the keys,
   so code that uses them keeps compiling.
-- The value of a key does not change (frozen numbers, §3). A value removed after the freeze stays as retired and is not used for another meaning. To try something, use an interface under your own reverse-DNS name (core §12).
+- The value of a key does not change (§3). A value removed after the release stays as retired and is not used for another meaning. To try something, use an interface under your own reverse-DNS name (core §12).
 - New table kinds, and new keys of interfaces or ops, are registry changes by pull request (CONTRIBUTING).
 
 ## 6. Versions of the specification and the conformance tests
@@ -100,9 +100,9 @@ A probe that raises an interface revision should, where it can, keep offering th
   ([entry point](https://github.com/Open-Embedded-Probe/oep-client-python/blob/main/docs/conformance-checks.md)).
   Their [rule-by-rule table](https://github.com/Open-Embedded-Probe/oep-client-python/blob/main/docs/trace/README.md) ties each normative rule to the
   tests that check it, or to the reason it cannot be tested. The tests pin the reviewed text of the specification by its hash.
-- Expected values are made from the clauses of the specification, not from the behaviour of an implementation. After the freeze, existing expected
+- Expected values are made from the clauses of the specification, not from the behaviour of an implementation. After the release, existing expected
   values do not change. An addition of §4 comes with its tests.
-- Where a document and the tests disagree after the freeze, the tests are right and the document is corrected as errata (§7). For a rule without a
+- Where a document and the tests disagree after the release, the tests are right and the document is corrected as errata (§7). For a rule without a
   test, the document is right.
 - A passing test shows only the items that were run ([conformance](conformance.md)).
 - An implementation follows a commit where `python3 tools/oepgen1.py --check` and `python3 tools/oepvectors1.py --check` pass and
@@ -112,6 +112,6 @@ A probe that raises an interface revision should, where it can, keep offering th
   revisions it handles. A probe may also put the commit in the free text `firmware` (0x40) of the fn 0 describe, so that a host can show it when it
   investigates a mismatch.
 
-## 7. Errata after the freeze
+## 7. Errata after the release
 
 Errata that only fix wording raise no revision. Those that change behaviour are rule changes and follow the revision rules above and [CONTRIBUTING](../CONTRIBUTING.md).

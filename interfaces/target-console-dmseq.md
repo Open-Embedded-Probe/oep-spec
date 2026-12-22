@@ -1,8 +1,8 @@
 # OEP console mechanism dmseq
 
-[日本語](target-console-dmseq.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](target-console-dmseq.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
-Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [Versions and stability](../docs/versioning.md). This document specifies the framing of the mechanism `dmseq` of `oep.target.console` ([Console](oep-if-console.md) §3).
+Status: **normative** (v1). For the policy on versions, language and compatibility, see [Versions and stability](../docs/versioning.md). This document specifies the framing of the mechanism `dmseq` of `oep.target.console` ([Console](oep-if-console.md) §3).
 
 dmseq gives both directions a 1 bit sequence number and a CRC-8, and distinguishes a frame read again during synchronization from a new frame.
 The target only looks at the mailbox and never stops to wait for an answer. It decides whether a host is there from the time since the last answer,

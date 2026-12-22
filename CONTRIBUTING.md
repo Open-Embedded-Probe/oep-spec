@@ -1,6 +1,6 @@
 # Contributing to the OEP specification
 
-[日本語](CONTRIBUTING.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](CONTRIBUTING.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 ## Where to change
 
@@ -32,6 +32,6 @@ A third-party interface uses a reverse-DNS name (for example `io.github.owner.na
 
 ## Compatibility
 
-Compatibility and revisions after the freeze follow [versioning](docs/versioning.md).
+Compatibility and revisions after the release of OEP v1 follow [versioning](docs/versioning.md).
 
 Contributions are made under the [MIT License](LICENSE).

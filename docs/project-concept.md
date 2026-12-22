@@ -1,6 +1,6 @@
 # Open Embedded Probe — purpose and scope of the project
 
-[日本語](project-concept.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](project-concept.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). It defines the purpose and scope of the project. This document does not prescribe the structure of the protocol or technical solutions. Those are defined by the v1 specification ([OEP core](oep-core.md) and the interface documents).
 

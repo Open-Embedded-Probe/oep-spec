@@ -1,6 +1,6 @@
 # OEP responsibilities between repositories
 
-[日本語](repository-boundaries.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](repository-boundaries.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). These are the storage rules that keep the sources of truth for the specification and for implementations from mixing.
 

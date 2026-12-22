@@ -1,6 +1,6 @@
 # OEP コンソールの方式 dmseq
 
-状態: **規範**（v1）。凍結状態と言語・互換性の方針は[版と安定性](../docs/versioning.ja.md)を参照。この文書は `oep.target.console` の方式 `dmseq`（[コンソール](oep-if-console.ja.md) §3）の framing を規定する。
+状態: **規範**（v1）。版、言語、互換性の方針は[版と安定性](../docs/versioning.ja.md)を参照。この文書は `oep.target.console` の方式 `dmseq`（[コンソール](oep-if-console.ja.md) §3）の framing を規定する。
 
 dmseqは両方向に1bitの通し番号とCRC-8を持たせ、同期中の再読フレームと新しいフレームを区別する。
 target は郵便受けを見るだけで、答えを待って止まらない。host の有無を最後の答えからの時間で決め、host が居ない間の書込みは捨て、

@@ -27,7 +27,7 @@ def test_every_japanese_document_has_its_english_url():
 
 
 def test_every_japanese_page_has_its_english_translation():
-    """docs/versioning §2: every Japanese document has an English one, maintained together; until the freeze the Japanese
+    """docs/versioning §2: every Japanese document has an English one, maintained together; until OEP v1 is released the Japanese
     text is authoritative and the English page says so on its third line, after its title."""
     wrong = []
     for path in sorted(ROOT.rglob("*.ja.md")):
@@ -38,7 +38,7 @@ def test_every_japanese_page_has_its_english_translation():
             wrong.append((path.relative_to(ROOT), "no English page"))
             continue
         lines = en.read_text(encoding="utf-8").splitlines()
-        notice = f"[日本語]({path.name}) - until the OEP v1 freeze the Japanese text is authoritative."
+        notice = f"[日本語]({path.name}) - until OEP v1 is released the Japanese text is authoritative."
         if len(lines) < 4 or not lines[0].startswith("# ") or lines[1] or lines[2] != notice or PLACEHOLDER in "\n".join(lines):
             wrong.append((en.relative_to(ROOT), "not a translation with the notice"))
     assert wrong == []

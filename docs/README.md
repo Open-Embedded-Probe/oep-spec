@@ -1,6 +1,6 @@
 # OEP specification and guides
 
-[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](README.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 This directory holds the normative text for the protocol as a whole, the common guides for implementations, and the maintenance policy of the specification. The normative text of the standard interfaces is in [interfaces/](../interfaces/README.md), and the source of truth for the numbers on the wire is in [registry/](../registry/README.md).
 

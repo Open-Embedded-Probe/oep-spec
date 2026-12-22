@@ -1,6 +1,6 @@
 # The wire number registry
 
-[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](README.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 [oep-v1.toml](oep-v1.toml) is the only definition of the wire numbers and constants of OEP v1. It holds ops, TLV tags, enums, the common status, USB identification constants and so on. The meaning of each value and the structure of payloads are defined in [core](../docs/oep-core.md), [transport](../docs/oep-transports.md) and the [standard interfaces](../interfaces/README.md). The comments at the top of the TOML explain the table structure of the registry.
 

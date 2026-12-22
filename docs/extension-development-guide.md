@@ -1,6 +1,6 @@
 # Defining and checking your own interface
 
-[日本語](extension-development-guide.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](extension-development-guide.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). The requirements for definitions follow [core §12](oep-core.md#12-extension-rules-how-to-write-an-interface), and the requirements for conformance follow [conformance checks](conformance.md).
 It shows the format and the way to proceed for a project that uses OEP to make the specification and checks of its own functions.

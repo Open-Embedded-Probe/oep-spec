@@ -1,6 +1,6 @@
 # Extension examples: self-update, privileged operations, shared equipment
 
-[日本語](extension-use-cases.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](extension-use-cases.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). It applies the definition method of the [extension development guide](extension-development-guide.md) to use cases.
 The `io.example.*` names below are illustrative names and do not represent additions to standard OEP or implemented functions.

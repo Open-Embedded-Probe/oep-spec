@@ -1,6 +1,6 @@
 # Shared wire vectors
 
-[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](README.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 This directory holds the JSON vectors that host and probe implementations share, and `test_vectors.py`, which checks their self-consistency.
 

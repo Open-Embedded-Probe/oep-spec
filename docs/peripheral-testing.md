@@ -1,6 +1,6 @@
 # Layers of peripheral testing and probe functions
 
-[日本語](peripheral-testing.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](peripheral-testing.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). It divides the testing of MCU peripherals and the software that uses them by the layer at which it is done, and, for the layers an OEP probe takes on,
 sorts out which tests can be done with which functions and which tests need functions not in the standard.

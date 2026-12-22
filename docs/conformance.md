@@ -1,6 +1,6 @@
 # Conformance to OEP v1
 
-[日本語](conformance.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](conformance.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). It adds no rules. Each line points at the normative document that holds the rule, and where this document and the normative document disagree, the normative document is
 right. It answers one question: what probes and hosts do to conform to OEP v1, and how implementers check it.

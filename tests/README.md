@@ -1,12 +1,12 @@
 # Automated checks of the specification
 
-[日本語](README.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](README.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 This directory holds only checks of the current specification itself.
 
 - [registry_v1/](registry_v1/README.md): consistency of `registry/oep-v1.toml`, the generated files and the numbering rules
 - [vectors/](vectors/README.md): shared wire vectors computed from the normative rules, and their self-consistency
-- `test_docs.py`: every Japanese document has an English one whose top links the Japanese version and says it is authoritative until the freeze, and local document links
+- `test_docs.py`: every Japanese document has an English one whose top links the Japanese version and says it is authoritative until OEP v1 is released, and local document links
 
 ```sh
 cd tests

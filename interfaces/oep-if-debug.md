@@ -1,8 +1,8 @@
 # OEP interface: wires and debug v1
 
-[日本語](oep-if-debug.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](oep-if-debug.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
-Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [Versions and stability](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md), and the common parts are in [Common parts](oep-if-common.md) (§2 debug
+Status: **normative** (v1). For the policy on versions, language and compatibility, see [Versions and stability](../docs/versioning.md). The core is [OEP core](../docs/oep-core.md), and the common parts are in [Common parts](oep-if-common.md) (§2 debug
 connection, §3 status). The only definition of the numbers is `registry/oep-v1.toml`.
 
 | Name | revision | Role | Target family |

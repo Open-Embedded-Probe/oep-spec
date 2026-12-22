@@ -1,6 +1,6 @@
 # OEP v1 review guide
 
-[日本語](review-guide.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](review-guide.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). It is the entry point for reviewing the current specification, not a record of past discussions.
 
@@ -54,7 +54,7 @@ The last check before a release is narrowed to the changed contracts and the com
 
 - Even when stopping, failure, resending and resource release combine, are the answer and the next state unique? Are unsent notifications and partial external effects never mistaken for success?
 - For the minimal configuration and for representative configurations that adopt optional functions, can it be implemented with finite retained amounts and processing time? Check the frame limit of declarations and the result limit at execution separately. Implementing optional functions that are not adopted is not required.
-- Fix the commits of the specification, registry and vectors to be frozen, and can the remaining specification decisions, the checked scope and the scope not yet checked on the implementation side be told apart? The freeze and the conformance tests follow [versions and stability](versioning.md) §2 and §6.
+- Fix the commits of the specification, registry and vectors to be released, and can the remaining specification decisions, the checked scope and the scope not yet checked on the implementation side be told apart? The release of OEP v1 and the conformance tests follow [versions and stability](versioning.md) §2 and §6.
 
 Self-consistency of the vectors alone does not prove implementability or interoperability. Use implementation reviews and execution results of representative configurations as separate evidence, and state the test scope for matters that can only be known on hardware.
 If no new contradictions or concrete implementation problems appear, repeating comparisons of unadopted alternatives or across-the-board feature cuts is not made a condition of a release.

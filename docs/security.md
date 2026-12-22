@@ -1,6 +1,6 @@
 # OEP v1 approach to safety and security
 
-[日本語](security.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](security.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
 Status: **guide** (not normative). It adds no rules. It collects in one place the approach to safety and security that the normative text already has, with the relevant
 sections. Where this page and the normative text disagree, the normative text is right.

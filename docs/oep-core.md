@@ -1,8 +1,8 @@
 # Open Embedded Probe — the protocol core (OEP core) v1
 
-[日本語](oep-core.ja.md) - until the OEP v1 freeze the Japanese text is authoritative.
+[日本語](oep-core.ja.md) - until OEP v1 is released the Japanese text is authoritative.
 
-Status: **normative** (v1). For the freeze state and the language and compatibility policy, see [versions and stability](versioning.md). This document defines only the protocol core of OEP. Interfaces are
+Status: **normative** (v1). For the policy on versions, language and compatibility, see [versions and stability](versioning.md). This document defines only the protocol core of OEP. Interfaces are
 defined by their own documents (the list of those whose names begin with `oep.` is in [interfaces](../interfaces/README.md)). This document is complete in itself: where a reader needs the reason for a rule,
 the reason is written together with the rule. The guides (§14) add practice, not rules. Where this document and a non-normative document disagree, this document is right.
 
@@ -161,7 +161,7 @@ tag(u8) | len(u16) | value(len byte)
 
 Unassigned means a number whose meaning is not defined yet. The range only for common operations can be assigned only by its owner.
 Invalid numbers (role / op / TLV 0) are structurally never used. Retired numbers are recorded as retired and not reused (except numbers removed in the
-intermediate versions before the freeze, [versions and stability](versioning.md) §2). Individual numbers are not reserved by guessing future uses.
+intermediate versions before the release of OEP v1, [versions and stability](versioning.md) §2). Individual numbers are not reserved by guessing future uses.
 
 **How numbers are assigned** (the core and every interface):
 
@@ -792,7 +792,7 @@ The OEP plan scheme is not uniformly required of third-party extensions.
 
 ### 12.1 How OEP grows
 
-After the freeze ([versions and stability](versioning.md) §2), OEP grows only by these:
+After the release of OEP v1 ([versions and stability](versioning.md) §2), OEP grows only by these:
 
 1. **New TLVs**: in requests, answers, events, data and describe. New standard names in name lists (§7.7).
 2. **New optional ops** (declared in ops, §1.2) or **new event kinds**.

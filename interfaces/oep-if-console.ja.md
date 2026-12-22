@@ -1,6 +1,6 @@
 # OEP インターフェース: コンソール v1
 
-状態: **規範**（v1）。凍結状態と言語・互換性の方針は[版と安定性](../docs/versioning.ja.md)を参照。本体は [OEP core](../docs/oep-core.ja.md)、共通部品は [共通部品](oep-if-common.ja.md)（§1 位置つきの
+状態: **規範**（v1）。版、言語、互換性の方針は[版と安定性](../docs/versioning.ja.md)を参照。本体は [OEP core](../docs/oep-core.ja.md)、共通部品は [共通部品](oep-if-common.ja.md)（§1 位置つきの
 ストリーム、§2 debug の connection）。番号の唯一の定義は `registry/oep-v1.toml`。
 
 | 名前 | revision | 役割 | 対象の系統 |

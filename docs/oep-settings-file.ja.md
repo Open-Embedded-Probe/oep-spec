@@ -1,6 +1,6 @@
 # Open Embedded Probe — 設定のファイル v1
 
-状態: **規範**（v1）。凍結状態と言語・互換性の方針は[版と安定性](versioning.ja.md)を参照。
+状態: **規範**（v1）。版、言語、互換性の方針は[版と安定性](versioning.ja.md)を参照。
 この文書は、probe の設定（[OEP core](oep-core.ja.md) §13）とメモ欄（[oep.probe.memo](../interfaces/oep-if-memo.ja.md)）を host が書き出し、
 同じ probe や別の probe へ入れ直すためのファイルの形と手順を定める。
 probe の中の保存の形式は定めない（core §13.7）。ブラウザと CLI など、違う host が書いたファイルを互いに読めるようにするのが目的である。
