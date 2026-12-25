@@ -28,8 +28,10 @@ Phase 3 is the state where the revert conditions are met and the probe waits for
 
 source and sink are for measuring the speed of the transport. They do not change the state.
 
-- **source**: data is len bytes, and byte k (k from 0) is k & 0xFF. len is the smaller of length and the max_frame (core §4.4) of the transport the request came on minus 7
-  (the answer header 5 and len 2). If length is 0, len is 0.
+- **source**: data is len bytes, and byte k (k from 0) is k & 0xFF. len is the smaller of length and the amount the probe can return in one answer on that transport.
+  That amount is at most the max_frame (core §4.4) of the transport minus 7 (the answer header 5 and len 2) and at least 57 (what fits in an answer
+  of 64 bytes), and does not change on a transport while the probe is up. max_frame is the length the probe receives, so the amount MAY be smaller. The host counts
+  by the len of the answer. If length is 0, len is 0.
 - **sink**: count is followed by count bytes of any value. If count is larger than the bytes that follow, rejected malformed. The request fits in max_frame, so count is at most max_frame − 12 (the request header 10 and count 2). The answer is completed success with
   an empty payload.
 - The host waits for the answer the same way as for other requests (core §4.4). It does not repeat it like confirm.

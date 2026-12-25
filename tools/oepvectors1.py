@@ -610,7 +610,7 @@ def ops() -> dict:
     add("link source: 8 bytes, byte k = k & 0xFF", "oep-if-link §2", link, "max_frame 1024",
         request(0x20, 1, op("oep.probe.link", "source"), struct.pack("<I", 8)), ok(0x20, struct.pack("<H", 8) + bytes(range(8))))
     most = 1024 - 5 - 2                                                 # the answer's header and len (oep-if-link §2)
-    add("link source: more than fits, len = max_frame - 7", "oep-if-link §2", link, "max_frame 1024",
+    add("link source: more than fits, len = max_frame - 7", "oep-if-link §2", link, "max_frame 1024, an answer holds max_frame",
         request(0x25, 1, op("oep.probe.link", "source"), struct.pack("<I", 2000)),
         ok(0x25, struct.pack("<H", most) + bytes(k & 0xFF for k in range(most))))
     add("link source: length 0", "oep-if-link §2", link, "—",
