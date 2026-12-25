@@ -362,7 +362,7 @@ hostは必要ならattachし直し、targetの状態を確かめて復旧する�
 | halt | haltreq | allhaltedを確かめてからhaltreqを下ろす。待ち切れたときも下ろすことを試みる |
 | resume | haltreq = 0、resumereq = 1 を 1 回 | 何も覚えず、何も戻さない |
 | step | dcsr.step、DATA0 / DATA1（dcsr の読み書き）、haltreq | dcsr.step を下ろし、DATA1、DATA0 を戻し、haltreq を下ろす。hart をもう一度止められなければ、応答が step_left を示す（§4.2） |
-| reset | haltreq、ndmreset、havereset の確認応答、target のシステムリセット（§4.3）とそのために使う RAM | ndmresetを解き、haveresetを確認応答し、haltreqを下ろす。使った RAM は戻す。mode 1のhartは止めたまま |
+| reset | haltreq、ndmreset、havereset の確認応答、target のシステムリセット（§4.3）とそのために使う RAM | ndmresetを解き、haveresetを確認応答し、haltreqを下ろす。使った RAM は mode 1 では戻す（mode 0 は §4.3）。mode 1のhartは止めたまま |
 | read_block / write_block | GPR（s0、s1、a0、a1）、DATA1 / DATA0、abstractauto、program buffer、sysbus | GPR、DATA1、DATA0、abstractauto を戻す。program buffer と SBCS / SBADDRESS は戻さない（host が使うなら設定し直す） |
 | run | pc、host が指定した GPR、dcsr（ebreakm、prv）、haltreq | **host の指示どおりに変えたまま返す**（host の責任）。abstractauto と haltreq は戻す |
 | dmi | host が書いたもの | 何も触らず、何も戻さない（host が DATA を使ったら host が戻す） |
@@ -472,9 +472,15 @@ ndmreset が hart（と debug module）しか戻さない target では、probe 
   起動し、その割り込みで止まることがある。probe は PFIC のシステムリセット（PFIC_CFGR に KEY3 と SYSRESET、PFIC_CFGR を持たない系列は
   PFIC_SCTLR の SYSRESET）を使う。その書き込みは、debug module の command の外で、probe が線にフレームを出していない間に起こす
   （command の途中やフレームの途中でかかったリセットで、以後のフレームが失敗し続ける系列がある）。
+- **mode 0 のリセットは 1 回**: probe は、システムリセットの後に hart を止め直したり、もう 1 回リセットしたりせず、そのまま走らせる。続けて 2 回
+  リセットすると、2 度押しを見る bootloader がそこに留まり、イメージが始まらない。リセットがかからなかったときだけ、ほかの手順で
+  やり直してよい。
 - システムリセットの後、hart を止めるまでの間に、target のイメージが少し走ることがある（リセットで debug module まで戻る系列）。mode 1 は、
-  その後で hart を最初の命令の前に止める（ndmreset と haltreq）。周辺はシステムリセットの後の状態から始まる。
-- probe がシステムリセットのために RAM を使うときは、使った分を、hart を止めた後に元の値に戻す。
+  その後で hart を最初の命令の前に止める（ndmreset と haltreq）。周辺はシステムリセットの後の状態から始まる。この手順は 2 回のリセットに
+  なるので、2 度押しを見る bootloader を通して走らせるときは mode 0 を使う。
+- probe がシステムリセットのために RAM を使うときは、使った分を、mode 1 では hart を止めた後に元の値に戻す。mode 0 では、イメージが
+  もう走っているので戻さない。その分の RAM は、リセットをまたいで値が残らない。RAM の先頭と末尾は、リセットをまたぐ値や印を置く
+  イメージや bootloader があるので、避けるのがよい。
 
 **reset の op はリセットの線を動かさない**: リセットの線が動くのは、attach の reset TLV（§3）か、host が自分で治具のインターフェースを使うときだけ。
 

@@ -364,7 +364,7 @@ If needed, the host attaches again, checks the state of the target and recovers.
 | halt | haltreq | checks allhalted and then lowers haltreq. Tries to lower it also when the wait ran out |
 | resume | haltreq = 0, resumereq = 1 once | remembers nothing, restores nothing |
 | step | dcsr.step, DATA0 / DATA1 (read and write of dcsr), haltreq | lowers dcsr.step, restores DATA1 and DATA0, lowers haltreq. If the hart cannot be halted again, the answer shows step_left (§4.2) |
-| reset | haltreq, ndmreset, acknowledgment of havereset, the system reset of the target (§4.3) and the RAM used for it | releases ndmreset, acknowledges havereset, lowers haltreq. Restores the RAM used. With mode 1 the hart stays halted |
+| reset | haltreq, ndmreset, acknowledgment of havereset, the system reset of the target (§4.3) and the RAM used for it | releases ndmreset, acknowledges havereset, lowers haltreq. With mode 1, restores the RAM used (mode 0: §4.3). With mode 1 the hart stays halted |
 | read_block / write_block | GPR (s0, s1, a0, a1), DATA1 / DATA0, abstractauto, program buffer, sysbus | restores GPR, DATA1, DATA0 and abstractauto. Does not restore the program buffer and SBCS / SBADDRESS (the host sets them again if it uses them) |
 | run | pc, the GPRs the host specified, dcsr (ebreakm, prv), haltreq | **returns with them changed as the host instructed** (the host's responsibility). Restores abstractauto and haltreq |
 | dmi | what the host wrote | touches nothing, restores nothing (if the host used DATA, the host restores it) |
@@ -474,9 +474,15 @@ On a target where ndmreset returns only the hart (and the debug module), the pro
   and stop on their interrupts. The probe uses the system reset of PFIC (KEY3 and SYSRESET in PFIC_CFGR; for series without PFIC_CFGR,
   SYSRESET of PFIC_SCTLR). That write is made outside a debug module command, while the probe is not putting a frame on the wire
   (in some series, a reset that hits in the middle of a command or a frame makes later frames keep failing).
+- **mode 0 resets once**: after the system reset the probe does not halt the hart again or reset it once more; it lets it run on. Two resets
+  in a row make a bootloader that looks for a double tap stay where it is, and the image does not start. Only when the reset did not take
+  effect MAY the probe redo it by another procedure.
 - After the system reset, the target image may run briefly before the hart is halted (series where the reset also returns the debug module). mode 1
-  then halts the hart before the first instruction (ndmreset and haltreq). The peripherals start from the state after the system reset.
-- When the probe uses RAM for the system reset, it restores what it used to the original values after halting the hart.
+  then halts the hart before the first instruction (ndmreset and haltreq). The peripherals start from the state after the system reset. This
+  procedure makes two resets, so use mode 0 to run through a bootloader that looks for a double tap.
+- When the probe uses RAM for the system reset, with mode 1 it restores what it used to the original values after halting the hart. With mode 0
+  it does not, because the image is already running: that part of the RAM does not keep its values across the reset. It is better to avoid the
+  start and the end of the RAM, where some images and bootloaders keep values or marks across a reset.
 
 **The reset op does not move the reset line**: the reset line moves only with the reset TLV of attach (§3), or when the host uses a fixture interface itself.
 
